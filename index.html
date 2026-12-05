@@ -286,10 +286,10 @@ details.tol-acc > .body { padding: 0 18px 16px; animation: tolAccIn .22s ease; }
   .tol-filter { overflow-x: auto; max-width: 100%; }
   .tol-filter button { padding: 6px 9px; font-size: 10.5px; white-space: nowrap; }
   .tol-more details.tol-acc { }
-  .tol-cards { grid-template-columns: repeat(3, 1fr); }
+  .tol-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .tol-tiles { grid-template-columns: repeat(2, 1fr); }
 }
-@media (max-width: 359px) { .tol-cards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 359px) { .tol-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 900px), (min-width: 800px) and (min-height: 600px) { .tol-twx .tol-tablewrap { max-height: calc(100vh - 300px - var(--tol-bar, 0px)); min-height: 220px; } }   /* v6.3: l'altezza tiene conto della barra in basso */
 @media print {
   .tol-tabs, .tol-filter, .tol-summary, .tol-update, .tol-mob, .tol-noprint { display: none !important; }
@@ -369,6 +369,12 @@ body.tol-big .tol-sum-copy { font-size: 14px; padding: 9px 14px; min-height: 44p
 body.tol-big .tol-tile .v { font-size: 24px; } body.tol-big .tol-tile .s, body.tol-big .tol-tile .d { font-size: 12px; }
 body.tol-big .tol-chip { font-size: 13px; padding: 6px 12px; }
 body.tol-big .tol-res-h b { font-size: 21px; }
+/* v6.4 (controllo del 5/12): in Officina sul telefono niente più pezzi fuori dallo schermo — schede su 2 colonne quando 3 non ci stanno (d11, e9, f8 erano tagliate a 390 px),
+   campo misurato che si stringe sotto i 360 px, disegno dell'accoppiamento che va a capo invece di sporgere */
+body.tol-big .tol-cards { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+.tol-res-h.tol-fit { flex-wrap: wrap; }
+.tol-seg { flex-wrap: wrap; max-width: 100%; }
+@media (max-width: 359px) { body.tol-big .tol-dbox .tol-inp, body.tol-big .tol-mbox .tol-inp { min-width: 0; max-width: 100%; } body.tol-big .tol-dbox .tol-inp input, body.tol-big .tol-mbox .tol-inp input { min-width: 0; width: 100%; } }
 body.tol-big .tol-lot .prev table, body.tol-big .tol-rep .prev table { font-size: 15px; }
 @media (max-width: 799px), (max-width: 899px) and (max-height: 599px) { body.tol-big .tol-sum-txt .lim { font-size: 30px; } body.tol-big .tol-sum-txt .cls { font-size: 21px; } body.tol-big .tol-sum-copy { font-size: 13px; } }
 /* v5.2: esito AL LIMITE (ambra) quando la misura sta a meno di mezza divisione dello strumento dal limite */
@@ -623,7 +629,7 @@ body.tol-typing .tol-summary { display: none; }
         <div><div class="tol-lbl" data-tx-it="Strumento <span>facoltativo</span>" data-tx-en="Instrument <span>optional</span>">Strumento <span>facoltativo</span></div><div class="tol-inp"><input type="text" data-rep="strumento" autocomplete="off" placeholder="es. micrometro 25-50, matr. 123" data-ph-it="es. micrometro 25-50, matr. 123" data-ph-en="e.g. micrometer 25-50, s/n 123"></div></div>
         <div><div class="tol-lbl" data-tx-it="Taratura valida fino al <span>facoltativa</span>" data-tx-en="Calibration due <span>optional</span>">Taratura valida fino al <span>facoltativa</span></div><div class="tol-inp"><input type="text" data-rep="taratura" autocomplete="off"></div></div>
         <div><div class="tol-lbl" data-tx-it="Incertezza U estesa (k = 2) <span>&micro;m, facoltativa</span>" data-tx-en="Expanded uncertainty U (k = 2) <span>&micro;m, optional</span>">Incertezza U estesa (k = 2) <span>&micro;m, facoltativa</span></div><div class="tol-inp"><input type="text" inputmode="decimal" data-rep="U" autocomplete="off" placeholder="es. 2" data-ph-it="es. 2" data-ph-en="e.g. 2"></div></div>
-        <div><div class="tol-lbl" data-tx-it="Temperatura <span>&deg;C, solo annotata: i limiti valgono a 20 &deg;C</span>" data-tx-en="Temperature <span>&deg;C, noted only: limits apply at 20 &deg;C</span>">Temperatura <span>&deg;C, solo annotata: i limiti valgono a 20 &deg;C</span></div><div class="tol-inp"><input type="text" inputmode="decimal" data-rep="temp" autocomplete="off" placeholder="20" data-ph-it="20" data-ph-en="20"></div></div>
+        <div><div class="tol-lbl" data-tx-it="Temperatura <span>&deg;C, i limiti valgono a 20 &deg;C; oltre &plusmn;2 &deg;C il rapporto controlla se l'esito cambia</span>" data-tx-en="Temperature <span>&deg;C, limits apply at 20 &deg;C; beyond &plusmn;2 &deg;C the report checks whether the result changes</span>">Temperatura <span>&deg;C, i limiti valgono a 20 &deg;C; oltre &plusmn;2 &deg;C il rapporto controlla se l'esito cambia</span></div><div class="tol-inp"><input type="text" inputmode="decimal" data-rep="temp" autocomplete="off" placeholder="20" data-ph-it="20" data-ph-en="20"></div></div>
         <div class="wide"><div class="tol-lbl" data-tx-it="Note <span>facoltative</span>" data-tx-en="Notes <span>optional</span>">Note <span>facoltative</span></div><div class="tol-inp"><input type="text" data-rep="note" autocomplete="off"></div></div>
       </div>
       <div class="prev" id="tol-rep-prev"></div>
@@ -753,7 +759,7 @@ body.tol-typing .tol-summary { display: none; }
     <span data-tx-it="Ispirato al regolo in cartoncino &laquo;Tolleranze ISO&raquo; Talide Utensili. Strumento di consultazione: per il collaudo fa fede la norma." data-tx-en="Inspired by the Talide Utensili cardboard &laquo;ISO Tolerances&raquo; slide chart. Reference tool: the standard prevails for inspection.">Ispirato al regolo in cartoncino &laquo;Tolleranze ISO&raquo; Talide Utensili. Strumento di consultazione: per il collaudo fa fede la norma.</span><br>
 <span id="tol-net-ind"><span class="tol-net" id="tol-net"></span><span id="tol-net-txt">online</span></span> &middot; <span class="tol-check" id="tol-check"></span> &middot; <span class="tol-vp" id="tol-vp"></span><br>
     <span data-tx-it="App realizzata da <b>NextCore AI Department</b> per UTR Tiberti." data-tx-en="App built by <b>NextCore AI Department</b> for UTR Tiberti.">App realizzata da <b>NextCore AI Department</b> per UTR Tiberti.</span><br>
-    Tolleranze ISO UTR v6.3 &middot; <a href="?selftest" style="color:inherit;" data-tx-it="autotest" data-tx-en="self-test">autotest</a> &middot; <a href="verifica/verifica.html" style="color:inherit;" data-tx-it="verifica esterna" data-tx-en="external check">verifica esterna</a> <span id="tol-selftest-out"></span>
+    Tolleranze ISO UTR v6.4 &middot; <a href="?selftest" style="color:inherit;" data-tx-it="autotest" data-tx-en="self-test">autotest</a> &middot; <a href="verifica/verifica.html" style="color:inherit;" data-tx-it="verifica esterna" data-tx-en="external check">verifica esterna</a> <span id="tol-selftest-out"></span>
   </div>
 </div>
 
@@ -1395,7 +1401,7 @@ var TolISO = (function () {
                  size: 'Questa posizione non è prevista dalla norma per questa dimensione nominale.',
                  kgrade: 'Il foro K oltre IT8 è previsto solo fino a 3 mm.',
                  n1: 'Il foro N oltre IT8 non si applica a dimensioni fino a 1 mm.', class: 'Classe non valida.',
-                 genSmall: 'ISO 2768 vale da 0,5 mm in su: sotto, lo scostamento va scritto sul disegno.', genNa: 'ISO 2768: classe non prevista per questa dimensione (v sotto 3 mm, f oltre 2000 mm).', genBig: 'ISO 2768 arriva a 4000 mm (il modulo a 500).', genCls: 'Classe ISO 2768 non valida: f, m, c o v.' } },
+                 genSmall: 'ISO 2768 vale da 0,5 mm in su: sotto, lo scostamento va scritto sul disegno.', genNa: 'ISO 2768: classe non prevista per questa dimensione (v solo oltre 3 mm, f solo fino a 2000 mm).', genBig: 'ISO 2768 arriva a 4000 mm (il modulo a 500).', genCls: 'Classe ISO 2768 non valida: f, m, c o v.' } },
     en: { none: '— none —', hole: 'Hole', shaft: 'Shaft', fitL: 'Fit', fitTr: 'Transition fit',
           up_h: 'upper deviation ES', lo_h: 'lower deviation EI', up_s: 'upper deviation es', lo_s: 'lower deviation ei',
           dmax: 'upper limit of size (max)', dmin: 'lower limit of size (min)', dmean: 'tolerance centre', itw: 'tolerance width',
@@ -1414,7 +1420,7 @@ var TolISO = (function () {
                  size: 'This position is not provided by the standard for this nominal size.',
                  kgrade: 'Hole K above IT8 is provided only up to 3 mm.',
                  n1: 'Hole N above IT8 does not apply to sizes up to 1 mm.', class: 'Invalid class.',
-                 genSmall: 'ISO 2768 applies from 0.5 mm up: below that the deviation must be written on the drawing.', genNa: 'ISO 2768: class not provided for this size (v below 3 mm, f above 2000 mm).', genBig: 'ISO 2768 goes up to 4000 mm (the module to 500).', genCls: 'Invalid ISO 2768 class: f, m, c or v.' } }
+                 genSmall: 'ISO 2768 applies from 0.5 mm up: below that the deviation must be written on the drawing.', genNa: 'ISO 2768: class not provided for this size (v only above 3 mm, f only up to 2000 mm).', genBig: 'ISO 2768 goes up to 4000 mm (the module to 500).', genCls: 'Invalid ISO 2768 class: f, m, c or v.' } }
   };
   function t(k) { return T[lang][k]; }
 
@@ -1601,7 +1607,7 @@ var TolISO = (function () {
     function cell(lbl2, c, isH) { if (!c) return ''; var txt = c.ok ? (umAbs(c.toMax) + ' µm ' + (lang === 'it' ? 'dal max' : 'from max') + ' · ' + umAbs(c.toMin) + ' µm ' + (lang === 'it' ? 'dal min' : 'from min')) : (umAbs(c.toMax < 0 ? -c.toMax : -c.toMin) + ' µm ' + (c.toMax < 0 ? L.over : L.under));
       txt += '<br>' + devPctTxt(c); var res0 = isH ? qh.res : qs.res; if (!(repU() > 0) && limitNear(c, res0)) txt += '<br><b>' + tu('mLim') + '</b>: ' + limHint(res0);   /* v5.6: stessa regola della misura singola (Chiara) */
       /* v5.9: una misura AL LIMITE (o NON DECIDIBILE con U) non porta più il «DENTRO» grande e verde: come nella misura singola dice solo AL LIMITE (5 tecnici su 8, terzo giro) */
-      var zc = c.ok ? zoneOf(c, repU(), isH ? qh.res : qs.res) : 'ko', head = zc === 'ok' ? (isH ? L.okH : L.okS) : (zc === 'ko' ? (isH ? L.koH : L.koS) : (isH ? t('hole') : t('shaft')).toLowerCase() + ' ' + zoneTxt(zc, true));
+      var zc = zoneOf(c, repU(), isH ? qh.res : qs.res), head = zc === 'ok' ? (isH ? L.okH : L.okS) : (zc === 'ko' ? (isH ? L.koH : L.koS) : (isH ? t('hole') : t('shaft')).toLowerCase() + ' ' + zoneTxt(zc, true));
       if (zc === 'ko') { var fxc = fixHint(c); if (fxc) txt += '<br>' + esc(fxc); }   /* v6.1: cosa si può fare del pezzo fuori */
       return '<div class="tol-tile"><span class="s">' + lbl2 + '</span><span class="v ' + (zc === 'ok' || zc === 'ko' ? zc : 'unc') + '">' + head + '</span><span class="d">' + txt + '</span></div>'; }
     h += cell(L.mh + ' ' + (mh > 0 ? qh.txt : ''), okH, true) + cell(L.ms + ' ' + (ms > 0 ? qs.txt : ''), okS, false);
@@ -1615,8 +1621,9 @@ var TolISO = (function () {
     var swp = okH && okS && !(okH.ok && okS.ok) && checkMeasure(H, ms).ok && checkMeasure(S, mh).ok;
     /* v5.7: stessa regola del rapporto (U, AL LIMITE): prima «Coppia conforme» a schermo e «AL LIMITE» nel rapporto (Laura) */
     var zH = okH && zoneOf(okH, repU(), qh.res), zS = okS && zoneOf(okS, repU(), qs.res);
-    if (okH && okS && okH.ok && okS.ok && (zH !== 'ok' || zS !== 'ok')) h += '<div class="verdict unc">' + (lang === 'it' ? 'Coppia da rimisurare: ' : 'Pair to re-measure: ') + [zH !== 'ok' ? t('hole') + ' ' + zoneTxt(zH, true) : '', zS !== 'ok' ? t('shaft') + ' ' + zoneTxt(zS, true) : ''].filter(Boolean).join(', ') + '</div>';
-    else if (okH && okS) h += '<div class="verdict ' + (okH.ok && okS.ok ? 'ok' : 'ko') + '">' + (okH.ok && okS.ok ? L.both : L.bad + ' — ' + (!okH.ok ? L.koH : '') + (!okH.ok && !okS.ok ? ', ' : '') + (!okS.ok ? L.koS : '') + (swp ? ' · ' + lt('swap') : '')) + '</div>';
+    /* v6.4: il verdetto segue gli esiti dei due riquadri (prima un albero appena sotto il min letto al decimo era «FUORI» qui e AL LIMITE nella misura singola) */
+    if (okH && okS && zH !== 'ko' && zS !== 'ko' && (zH !== 'ok' || zS !== 'ok')) h += '<div class="verdict unc">' + (lang === 'it' ? 'Coppia da rimisurare: ' : 'Pair to re-measure: ') + [zH !== 'ok' ? t('hole') + ' ' + zoneTxt(zH, true) : '', zS !== 'ok' ? t('shaft') + ' ' + zoneTxt(zS, true) : ''].filter(Boolean).join(', ') + '</div>';
+    else if (okH && okS) h += '<div class="verdict ' + (zH === 'ok' && zS === 'ok' ? 'ok' : 'ko') + '">' + (zH === 'ok' && zS === 'ok' ? L.both : L.bad + ' — ' + (zH === 'ko' ? L.koH : '') + (zH === 'ko' && zS === 'ko' ? ', ' : '') + (zS === 'ko' ? L.koS : '') + (swp ? ' · ' + lt('swap') : '')) + '</div>';
     return h + '</div></details>';
   }
   function fitBlock(f) {
@@ -1678,7 +1685,11 @@ var TolISO = (function () {
     if (!r.ok) {
       /* v6.0: «IT5» spiegato col suo grado e, se c'è il Ø, con la tolleranza in µm (Matteo); una lettera sola («js», «m») con la sua riga */
       var mi = /^IT\s?(\d{1,2})$/i.exec(v), en = lang === 'en';
-      if (mi && +mi[1] >= 1 && +mi[1] <= 18) { var gg = glossGrade(+mi[1]), w = (st.D > 0 && st.D <= 500) ? limits('hole', 'H', +mi[1], st.D) : null;
+      /* v6.4: «IT01» e «IT0» hanno i loro valori (prima «IT01» dava IT1: +'01' = 1) */
+      if (mi && /^0/.test(mi[1]) && (mi[1] === '0' || mi[1] === '01')) { var g0 = mi[1] === '01' ? -1 : 0, m0 = -1;
+        if (st.D > 0 && st.D <= 500) for (m0 = 0; m0 < R_MAIN.length && st.D > R_MAIN[m0]; m0++);
+        a.innerHTML = '<dl><dt>IT' + mi[1] + '</dt><dd>' + (m0 >= 0 ? (en ? 'At Ø' : 'A Ø') + fmtD(st.D) + (en ? ': total tolerance ' : ': tolleranza totale ') + umAbs(itVal(m0, g0)) + ' µm. ' : '') + esc(en ? 'Finest grades of ISO 286-1, for gauge blocks and reference standards. The app\'s classes go from IT1 to IT18.' : 'I gradi più fini di ISO 286-1, per blocchetti di riscontro e campioni. Le classi dell\'app vanno da IT1 a IT18.') + '</dd></dl>'; return; }
+      if (mi && !/^0/.test(mi[1]) && +mi[1] >= 1 && +mi[1] <= 18) { var gg = glossGrade(+mi[1]), w = (st.D > 0 && st.D <= 500) ? limits('hole', 'H', +mi[1], st.D) : null;
         a.innerHTML = '<dl><dt>IT' + mi[1] + ' · ' + esc(gg[en ? 3 : 2]) + '</dt><dd>' + (w && w.ok ? (en ? 'At Ø' : 'A Ø') + fmtD(st.D) + (en ? ': total tolerance ' : ': tolleranza totale ') + umAbs(w.it) + ' µm. ' : '') + (en ? 'Typical use: ' : 'Uso tipico: ') + esc(gg[en ? 5 : 4]) + '</dd></dl>'; return; }
       /* v6.2 «Grado inverso»: una tolleranza in µm (o mm, anche ±) → il grado IT che ci sta dentro, al Ø corrente (lo ha Xometry, noi no) */
       var mu = /^\s*(±)?\s*([0-9]+(?:[.,][0-9]+)?|[.,][0-9]+)\s*(µm|μm|um|micron|mm)?\s*$/i.exec(v);
@@ -1688,7 +1699,7 @@ var TolISO = (function () {
         if (!(st.D > 0 && st.D <= 500)) { a.innerHTML = box + esc(en ? 'The IT grade depends on the diameter: write the Ø first (at the top, 0 to 500 mm).' : 'Il grado IT dipende dal diametro: scrivi prima il Ø (in alto, da 0 a 500 mm).') + '</span>'; return; }
         var its = []; for (var gi = 1; gi <= 18; gi++) its[gi] = limits('hole', 'H', gi, st.D).it;
         var dtT = (mu[1] ? '±' + mu[2] + (uTxt === 'mm' ? ' mm' : ' µm') + ' = ' + (en ? 'total ' : 'totale ') : '') + umAbs(Math.round(tot * 10) / 10) + ' µm' + (en ? ' at Ø' : ' a Ø') + fmtD(st.D), ddT;
-        if (tot < its[1] - 1e-9) ddT = en ? 'Tighter than IT1 (' + umAbs(its[1]) + ' µm at this Ø): no ISO grade is that narrow.' : 'Più stretta di IT1 (' + umAbs(its[1]) + ' µm a questo Ø): nessun grado ISO è così stretto.';
+        if (tot < its[1] - 1e-9) ddT = en ? 'Tighter than IT1 (' + umAbs(its[1]) + ' µm at this Ø): only IT0 and IT01 are narrower (gauge blocks, reference standards; not covered by the app).' : 'Più stretta di IT1 (' + umAbs(its[1]) + ' µm a questo Ø): più stretti ci sono solo IT0 e IT01 (blocchetti di riscontro, campioni; l\'app non li copre).';
         else {
           var fitG = 1; for (var gj = 1; gj <= 18; gj++) if (its[gj] <= tot + 1e-9) fitG = gj;
           var gr = glossGrade(fitG), nx = fitG < 18 ? fitG + 1 : 0;
@@ -1829,15 +1840,17 @@ var TolISO = (function () {
   /* v5.9: anche gg/mm/aa, mm/aa, «marzo 2026», «14 marzo 2027», «March 2026» e il solo anno (per la taratura vale fino al 31/12); prima ignorati in silenzio (Rosa, Diego) */
   var MONTHS = { gen: 1, gennaio: 1, jan: 1, january: 1, feb: 2, febbraio: 2, february: 2, mar: 3, marzo: 3, march: 3, apr: 4, aprile: 4, april: 4, mag: 5, maggio: 5, may: 5, giu: 6, giugno: 6, jun: 6, june: 6, lug: 7, luglio: 7, jul: 7, july: 7, ago: 8, agosto: 8, aug: 8, august: 8, set: 9, sett: 9, settembre: 9, sep: 9, sept: 9, september: 9, ott: 10, ottobre: 10, oct: 10, october: 10, nov: 11, novembre: 11, november: 11, dic: 12, dicembre: 12, dec: 12, december: 12 };
   function yr(y) { return y.length === 2 ? 2000 + (+y) : +y; }
+  /* v6.4: una data impossibile («32/13/2026», «31/02/2027») non diventa un'altra data: è «non capita» e dà l'avviso */
+  function mkD(y, mo, d) { var r = new Date(y, mo, d); return (r.getFullYear() === y && r.getMonth() === mo && r.getDate() === d) ? r : null; }
   function dateOf(str, endOfMonth) {
     var s = String(str || '').trim(), m;
-    if ((m = /^(\d{1,2})\s+([A-Za-z\u00C0-\u00FF]+)\.?\s+(?:del\s+|of\s+)?(\d{4}|\d{2})$/.exec(s)) && MONTHS[m[2].toLowerCase()]) return new Date(yr(m[3]), MONTHS[m[2].toLowerCase()] - 1, +m[1]);
+    if ((m = /^(\d{1,2})\s+([A-Za-z\u00C0-\u00FF]+)\.?\s+(?:del\s+|of\s+)?(\d{4}|\d{2})$/.exec(s)) && MONTHS[m[2].toLowerCase()]) return mkD(yr(m[3]), MONTHS[m[2].toLowerCase()] - 1, +m[1]);
     if ((m = /^([A-Za-z\u00C0-\u00FF]+)\.?\s+(?:del\s+|of\s+)?(\d{4}|\d{2})$/.exec(s)) && MONTHS[m[1].toLowerCase()]) { var mo = MONTHS[m[1].toLowerCase()], yy = yr(m[2]); return endOfMonth ? new Date(yy, mo, 0) : new Date(yy, mo - 1, 1); }
-    if ((m = /^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2})$/.exec(s)) && +m[2] <= 12 && +m[1] <= 31) return new Date(2000 + (+m[3]), +m[2] - 1, +m[1]);
+    if ((m = /^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2})$/.exec(s)) && +m[2] <= 12 && +m[1] <= 31) return mkD(2000 + (+m[3]), +m[2] - 1, +m[1]);
     if ((m = /^(\d{1,2})[\/.\-](\d{2})$/.exec(s)) && +m[1] >= 1 && +m[1] <= 12) return endOfMonth ? new Date(2000 + (+m[2]), +m[1], 0) : new Date(2000 + (+m[2]), +m[1] - 1, 1);
     if (endOfMonth && (m = /^(\d{4})$/.exec(s)) && +m[1] > 1990 && +m[1] < 2100) return new Date(+m[1], 11, 31);
-    if ((m = /^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/.exec(s))) return new Date(+m[3], +m[2] - 1, +m[1]);
-    if ((m = /^(\d{4})[\/.\-](\d{1,2})[\/.\-](\d{1,2})$/.exec(s))) return new Date(+m[1], +m[2] - 1, +m[3]);
+    if ((m = /^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/.exec(s))) return mkD(+m[3], +m[2] - 1, +m[1]);
+    if ((m = /^(\d{4})[\/.\-](\d{1,2})[\/.\-](\d{1,2})$/.exec(s))) return mkD(+m[1], +m[2] - 1, +m[3]);
     if ((m = /^(\d{1,2})[\/.\-](\d{4})$/.exec(s))) return endOfMonth ? new Date(+m[2], +m[1], 0) : new Date(+m[2], +m[1] - 1, 1);
     if ((m = /^(\d{4})[\/.\-](\d{1,2})$/.exec(s))) return endOfMonth ? new Date(+m[1], +m[2], 0) : new Date(+m[1], +m[2] - 1, 1);
     return null;
@@ -2025,8 +2038,8 @@ var TolISO = (function () {
   var lot = { q: '', m: [], open: false };
   var lotF = { q: '', m: [] };   /* v5.5: lotto di ACCOPPIAMENTI (scheda ACCOPPIAMENTO): una coppia «foro albero» per riga, legata alla quota «25 H7/g6» */
   function LS() { return tab === 'fit' ? lotF : lot; }   /* il lotto attivo dipende dalla scheda */
-  var LT = { it: { title: 'LOTTO', lbl: 'Misure dei pezzi <span>una per riga o separate da spazio, in mm</span>', empty: 'Nessuna misura ancora: scrivile qui sopra e tocca «Aggiungi al lotto», oppure dopo ogni pezzo scrivi la misura in alto e tocca «+ Lotto».', other: 'Lotto aperto per {q}; la quota attuale è {c}.', newFor: 'Nuovo lotto per {c}', report: 'Il Rapporto ora stampa tutto il lotto.', inval: 'non valida', nPcs: 'pezzi', nPairs: 'coppie', nPc: 'pezzo', nPair: 'coppia', lblF: 'Coppie misurate <span>una coppia per riga: foro e albero, in mm (es. 25,012 24,990)</span>', emptyF: 'Nessuna coppia ancora: scrivile qui sopra (una per riga) e tocca «Aggiungi al lotto», oppure dopo ogni coppia scrivi le due misure nel Collaudo e tocca «+ Lotto».', ok: 'conformi', ko: 'non conformi', unc: 'non decidibili', okS: 'conforme', koS: 'non conforme', uncS: 'non decidibile', lim: 'al limite', invalS: 'non valida', invalP: 'non valide', far: 'troppo lontana dal Ø: è in mm?', nonum: 'non è un numero', badEs: 'LOTTO NON VALUTABILE: ci sono righe non valide (in rosso). Correggile o toglile con ✕.', noneEs: 'Nessuna misura valida nel lotto.', swap: 'foro e albero scambiati?', sd: 's', cpk: 'Cpk', ind: 'indicativo', typo: 'molto lontana: battuta bene?', last: 'Ultimo', no1: 'n.', dup: 'Il pezzo 2 è uguale al pezzo 1 messo con «+ Lotto»: se è lo stesso pezzo, toglilo con ✕.', idx: 'Colonna del numero pezzo ({x}) tolta: non sono misure.' },
-             en: { title: 'BATCH', lbl: 'Readings of the parts <span>one per line or space-separated, in mm</span>', empty: 'No readings yet: type them above and tap «Add to batch», or after each part type the reading at the top and tap «+ Batch».', other: 'Batch open for {q}; the current dimension is {c}.', newFor: 'New batch for {c}', report: 'The Report now prints the whole batch.', inval: 'invalid', nPcs: 'parts', nPairs: 'pairs', nPc: 'part', nPair: 'pair', lblF: 'Measured pairs <span>one pair per line: hole and shaft, in mm (e.g. 25.012 24.990)</span>', emptyF: 'No pairs yet: type them above (one per line) and tap «Add to batch», or after each pair type the two readings in Inspection and tap «+ Batch».', ok: 'pass', ko: 'fail', unc: 'inconclusive', okS: 'pass', koS: 'fail', uncS: 'inconclusive', lim: 'borderline', invalS: 'invalid', invalP: 'invalid', far: 'too far from the Ø: is it in mm?', nonum: 'not a number', badEs: 'BATCH CANNOT BE ASSESSED: there are invalid lines (in red). Fix them or remove them with ✕.', noneEs: 'No valid reading in the batch.', swap: 'hole and shaft swapped?', sd: 's', cpk: 'Cpk', ind: 'indicative', typo: 'very far off: typed correctly?', last: 'Last', no1: 'No.', dup: 'Part 2 equals part 1 added with «+ Batch»: if it is the same part, remove it with ✕.', idx: 'Part-number column ({x}) removed: those are not readings.' } };
+  var LT = { it: { cut: 'Il lotto tiene al massimo 500 misure: {x} sono rimaste fuori. Dividi la serie in più lotti.', title: 'LOTTO', lbl: 'Misure dei pezzi <span>una per riga o separate da spazio, in mm</span>', empty: 'Nessuna misura ancora: scrivile qui sopra e tocca «Aggiungi al lotto», oppure dopo ogni pezzo scrivi la misura in alto e tocca «+ Lotto».', other: 'Lotto aperto per {q}; la quota attuale è {c}.', newFor: 'Nuovo lotto per {c}', report: 'Il Rapporto ora stampa tutto il lotto.', inval: 'non valida', nPcs: 'pezzi', nPairs: 'coppie', nPc: 'pezzo', nPair: 'coppia', lblF: 'Coppie misurate <span>una coppia per riga: foro e albero, in mm (es. 25,012 24,990)</span>', emptyF: 'Nessuna coppia ancora: scrivile qui sopra (una per riga) e tocca «Aggiungi al lotto», oppure dopo ogni coppia scrivi le due misure nel Collaudo e tocca «+ Lotto».', ok: 'conformi', ko: 'non conformi', unc: 'non decidibili', okS: 'conforme', koS: 'non conforme', uncS: 'non decidibile', lim: 'al limite', invalS: 'non valida', invalP: 'non valide', far: 'troppo lontana dal Ø: è in mm?', nonum: 'non è un numero', badEs: 'LOTTO NON VALUTABILE: ci sono righe non valide (in rosso). Correggile o toglile con ✕.', noneEs: 'Nessuna misura valida nel lotto.', swap: 'foro e albero scambiati?', sd: 's', cpk: 'Cpk', ind: 'indicativo', typo: 'molto lontana: battuta bene?', last: 'Ultimo', no1: 'n.', dup: 'Il pezzo 2 è uguale al pezzo 1 messo con «+ Lotto»: se è lo stesso pezzo, toglilo con ✕.', idx: 'Colonna del numero pezzo ({x}) tolta: non sono misure.' },
+             en: { cut: 'A batch holds at most 500 readings: {x} were left out. Split the series into several batches.', title: 'BATCH', lbl: 'Readings of the parts <span>one per line or space-separated, in mm</span>', empty: 'No readings yet: type them above and tap «Add to batch», or after each part type the reading at the top and tap «+ Batch».', other: 'Batch open for {q}; the current dimension is {c}.', newFor: 'New batch for {c}', report: 'The Report now prints the whole batch.', inval: 'invalid', nPcs: 'parts', nPairs: 'pairs', nPc: 'part', nPair: 'pair', lblF: 'Measured pairs <span>one pair per line: hole and shaft, in mm (e.g. 25.012 24.990)</span>', emptyF: 'No pairs yet: type them above (one per line) and tap «Add to batch», or after each pair type the two readings in Inspection and tap «+ Batch».', ok: 'pass', ko: 'fail', unc: 'inconclusive', okS: 'pass', koS: 'fail', uncS: 'inconclusive', lim: 'borderline', invalS: 'invalid', invalP: 'invalid', far: 'too far from the Ø: is it in mm?', nonum: 'not a number', badEs: 'BATCH CANNOT BE ASSESSED: there are invalid lines (in red). Fix them or remove them with ✕.', noneEs: 'No valid reading in the batch.', swap: 'hole and shaft swapped?', sd: 's', cpk: 'Cpk', ind: 'indicative', typo: 'very far off: typed correctly?', last: 'Last', no1: 'No.', dup: 'Part 2 equals part 1 added with «+ Batch»: if it is the same part, remove it with ✕.', idx: 'Part-number column ({x}) removed: those are not readings.' } };
   function lt(k) { return LT[lang][k]; }
   function loadLot() { try { var r = JSON.parse(localStorage.getItem('tolIso.lot') || 'null'); if (r && Array.isArray(r.m)) { lot.q = String(r.q || ''); lot.m = r.m.map(String).slice(0, 500); } } catch (e) {}
     try { var rf = JSON.parse(localStorage.getItem('tolIso.lotF') || 'null'); if (rf && Array.isArray(rf.m)) { lotF.q = String(rf.q || ''); lotF.m = rf.m.map(String).slice(0, 500); } } catch (e) {} }
@@ -2070,18 +2083,21 @@ var TolISO = (function () {
     S.dup = !!(paste && S.auto && S.m.length === 1 && numIn(String(toks[0]).split(' ')[0]) === numIn(String(S.m[0]).split(' ')[0]) && (tab !== 'fit' || numIn(String(toks[0]).split(' ')[1]) === numIn(String(S.m[0]).split(' ')[1])));
     S.auto = !paste && !S.m.length;
     if (paste) S.idx = lotIdxLast;   /* v5.8: avviso «colonna del numero pezzo tolta» */
-    S.q = q; S.m = S.m.concat(toks).slice(0, 500); saveLot(); return toks.length;
+    var all = S.m.concat(toks); S.cut = Math.max(0, all.length - 500);   /* v6.4: oltre 500 misure si dice quante sono rimaste fuori (prima tagliate in silenzio) */
+    S.q = q; S.m = all.slice(0, 500); saveLot(); return toks.length - S.cut;
   }
   /* v5.5: «foro albero» per riga; su una riga sola le misure si accoppiano a due a due. Voci con ≠ 2 numeri restano e vengono segnalate come non valide */
   function lotPairs(raw) {
-    var lines = lotDropIndex(String(raw || '').replace(/mm/ig, ' ').split(/\r?\n/)).map(function (l) { return l.trim(); }).filter(Boolean), out = [];
+    var ln0 = String(raw || '').replace(/mm/ig, ' ').split(/\r?\n/);
+    if (ln0.length > 1 && /[A-Za-z\u00C0-\u00FF]/.test(ln0[0]) && !/\d/.test(ln0[0])) ln0.shift();   /* v6.4: intestazione «N Foro Albero» da Excel saltata come nel lotto dei pezzi */
+    var lines = lotDropIndex(ln0).map(function (l) { return l.trim(); }).filter(Boolean), out = [];
     function toks(l) { return l.replace(/(\d)[ \t]+([.,]\d)/g, '$1$2').replace(/,\s+/g, ' ').split(/[\s;\/]+/).filter(Boolean); }   /* v5.6: come lotSplit */
     if (lines.length > 1) lines.forEach(function (l) { out.push(toks(l).join(' ')); });
     else if (lines.length === 1) { var t2 = toks(lines[0]); for (var i = 0; i < t2.length; i += 2) out.push(t2.slice(i, i + 2).join(' ')); }
     return out;
   }
   function lotDel(i) { var S = LS(); S.m.splice(i, 1); if (!S.m.length) S.q = ''; saveLot(); }
-  function lotClear() { var S = LS(); S.m = []; S.q = ''; S.dup = false; S.idx = ''; saveLot(); }
+  function lotClear() { var S = LS(); S.m = []; S.q = ''; S.dup = false; S.idx = ''; S.cut = 0; saveLot(); }
   function lotFitLimits() {
     var pq = lotF.q ? parse(lotF.q) : null; if (!pq || !pq.hole || !pq.shaft) return null;
     var H = limits('hole', pq.hole.letter, pq.hole.grade, pq.D), S = limits('shaft', pq.shaft.letter, pq.shaft.grade, pq.D);
@@ -2185,6 +2201,7 @@ var TolISO = (function () {
     h += lotEsitoHtml(ls, false);
     if (lot.dup) h += '<div class="esito unc">' + esc(lt('dup')) + '</div>';
     if (lot.idx) h += '<div class="esito unc">' + esc(lt('idx').replace('{x}', lot.idx)) + '</div>';
+    if (lot.cut) h += '<div class="esito ko">' + esc(lt('cut').replace('{x}', lot.cut)) + '</div>';
     h += '<div class="stats"><b>' + ls.n + '</b> ' + lt(ls.n === 1 ? 'nPc' : 'nPcs') + ' · ' + lotCounts(ls, true) + (ls.st ? '<br>' + esc(stTxt(ls.st, o)) + ' · ' + rl('lim') + ' ' + mmQ(o.min, o) + ' / ' + mmQ(o.max, o) + ' mm' : '') + '</div>';
     h += tb;
     h += '<div class="tol-hint" style="margin-top:6px">' + lt('report') + '</div>';
@@ -2198,6 +2215,7 @@ var TolISO = (function () {
     if (!lotF.m.length || !L) { $('tol-lot-prev').innerHTML = h + '<div class="tol-hint">' + lt('emptyF') + '</div>'; box.hidden = false; return; }
     var ls = lotStatsF(L, repU()), hh = isHalf(L.H), hs = isHalf(L.S);
     if (lotF.idx) h += '<div class="esito unc">' + esc(lt('idx').replace('{x}', lotF.idx)) + '</div>';
+    if (lotF.cut) h += '<div class="esito ko">' + esc(lt('cut').replace('{x}', lotF.cut)) + '</div>';
     h += '<table>';
     ls.rows.forEach(function (r) {
       if (r.bad) { h += '<tr><td class="n">' + (r.i + 1) + '</td><td class="bad">' + esc(r.raw) + ' — ' + lt('invalS') + (r.why ? ': ' + esc(r.why) : '') + '</td><td></td><td><button type="button" class="del" data-lotdel="' + r.i + '">✕</button></td></tr>'; return; }
@@ -2505,6 +2523,7 @@ var TolISO = (function () {
   function measParse(raw, D) {
     var n = numIn(raw), it = lang !== 'en';
     if (n === null) return {};
+    if (n === 0 || (n < 0 && !isNaN(n))) return { bad: 'nonum', msg: it ? 'La misura deve essere maggiore di zero: scrivi il diametro misurato in mm, es. ' + num((D > 0 ? D : 25) + 0.012, 3) + '.' : 'The reading must be greater than zero: type the measured diameter in mm, e.g. ' + num((D > 0 ? D : 25) + 0.012, 3) + '.' };   /* v6.4: «0» non è una scrittura sbagliata */
     if (isNaN(n) || !(n > 0)) return { bad: 'nonum', msg: it ? 'Non capisco questa misura: scrivi solo il numero in mm, es. 25,012 (una sola virgola, niente lettere).' : 'Reading not understood: type only the number in mm, e.g. 25.012 (one decimal point, no letters).' };
     if (D > 0 && Math.abs(n - D) > Math.max(1, 0.05 * D)) {
       var ex = num(D + 0.012, 3);   /* v5.7: per Ø0,5 «0,512», non «0,5,012» */
@@ -2790,8 +2809,9 @@ var TolISO = (function () {
     if (dOk) {
       var H = st.hole ? limits('hole', st.hole.letter, st.hole.grade, st.D) : null;
       var S = st.shaft ? limits('shaft', st.shaft.letter, st.shaft.grade, st.D) : null;
-      if (H && !H.ok) msgs.push(t('hole') + ' ' + st.hole.letter + st.hole.grade + ': ' + t('err')[H.err]);
-      if (S && !S.ok) msgs.push(t('shaft') + ' ' + st.shaft.letter + st.shaft.grade + ': ' + t('err')[S.err]);
+      /* v6.4: nella scheda FORO non si parla dell'albero ricordato (e viceversa): «500 H7» dava «Albero ef7: non prevista…» rimasto da prima */
+      if (H && !H.ok && tab !== 'shaft') msgs.push(t('hole') + ' ' + st.hole.letter + st.hole.grade + ': ' + t('err')[H.err]);
+      if (S && !S.ok && tab !== 'hole') msgs.push(t('shaft') + ' ' + st.shaft.letter + st.shaft.grade + ': ' + t('err')[S.err]);
       if (H && H.ok) { out += resBlock(H); zones.push(H); }
       if (S && S.ok) { out += resBlock(S); zones.push(S); }
       if (H && H.ok && S && S.ok) { var ff = fit(st.D, st.hole, st.shaft); out += fitBlock(ff) + cmpTable(H, S) + inspectBlock(H, S, st.D) + pressBlock(ff, st.D); }
@@ -3461,7 +3481,7 @@ var TolISO = (function () {
       ck('v4.9 Trova 12,7…38,1 foro base Ø25: nessuna coppia ma 3 «più vicine» cliccabili, la prima H5/f6 (20…42, sfora il max di 3,9 µm), poi H5/g5 e H5/g6 (5,7)', (function () { var rows = $('tol-find-out').querySelectorAll('.tol-findrow'); return !!$('tol-find-out').querySelector('.none') && /Le più vicine/.test($('tol-find-out').textContent) && rows.length === 3 && rows[0].getAttribute('data-fit') === 'H5/f6' && /fuori di 3,9 µm/.test(rows[0].textContent) && rows[1].getAttribute('data-fit') === 'H5/g5' && /fuori di 5,7 µm/.test(rows[1].textContent) && rows[2].getAttribute('data-fit') === 'H5/g6'; })());
       finder.a = ''; finder.b = ''; $('tol-find-det').open = false; buildFinder();
       /* etichette e piè */
-      ck('v4.9 rapporto: etichetta «Incertezza U estesa (k = 2)» e temperatura «solo annotata»', /Incertezza U estesa \(k = 2\)/.test($('tol-rep').textContent) && /solo annotata/.test($('tol-rep').textContent));
+      ck('v4.9 rapporto: etichetta «Incertezza U estesa (k = 2)» e temperatura (v6.4: non più «solo annotata», dalla v5.9 può cambiare l\'esito)', /Incertezza U estesa \(k = 2\)/.test($('tol-rep').textContent) && /i limiti valgono a 20 °C; oltre ±2 °C il rapporto controlla/.test($('tol-rep').textContent));
       ck('v4.9 aiuto: riga «Cosa NON fa» con ISO 2768 e Ⓔ', /Cosa NON fa/.test(document.getElementById('tol-help').textContent) && /ISO 2768/.test(document.getElementById('tol-help').textContent));
       ck('v4.9 piè di pagina EN: link tradotti (data-tx)', (function () { var a = document.querySelectorAll('.ft a[data-tx-en]'); return a.length === 2 && a[1].getAttribute('data-tx-en') === 'external check'; })());
       ck('v4.9/5.1 piè del rapporto dichiara la fonte della ISO 2768 e cosa non copre', /ISO 2768-1 Tab\. 1 trascritta da fonti esterne/.test(RL.it.foot) && /Non copre il requisito d'inviluppo/.test(RL.it.foot) && /ISO 2768-1 Table 1 transcribed/.test(RL.en.foot));
@@ -3701,6 +3721,21 @@ var TolISO = (function () {
       ck('v6.3 tabella intera in un riquadro con l\'ombra del bordo destro (.tol-twx > .tol-tablewrap > #tol-table)', !!$('tol-table').parentNode.classList.contains('tol-tablewrap') && $('tol-table').parentNode.parentNode.classList.contains('tol-twx'));
       ck('v6.3 l\'altezza della barra in basso è nella variabile --tol-bar (serve a non far finire la tabella sotto la barra)', /^\d+px$/.test(document.documentElement.style.getPropertyValue('--tol-bar')));
       ck('v6.3 tasto Officina nell\'elenco dei tasti da 40 px al tocco (era 24 px)', /#tol-big-btn, \.tol-tabs button \{ min-height: 40px/.test(document.getElementsByTagName('style')[0].textContent));
+      /* v6.4 — dal controllo con 4 agenti del 5/12/2026 */
+      ck('v6.4 glossario «IT01» a Ø25 = 0,6 µm e «IT0» = 1 µm (prima «IT01» dava IT1 = 1,5)', /IT01/.test(gq('IT01')) && /tolleranza totale 0,6 µm/.test($('tol-gloss-ans').textContent) && /tolleranza totale 1 µm/.test(gq('IT0')) && /tolleranza totale 1,5 µm/.test(gq('IT1')));
+      ck('v6.4 grado inverso «1 µm»: dice che più stretti ci sono IT0 e IT01 (non «nessun grado ISO»)', /IT0 e IT01/.test(gq('1 µm')) && !/nessun grado ISO/.test($('tol-gloss-ans').textContent)); gq('');
+      ck('v6.4 misura «0»: «deve essere maggiore di zero», non «niente lettere»', /maggiore di zero/.test(measParse('0', 25).msg));
+      ck('v6.4 date impossibili non capite («32/13/2026», «31/02/2027»), quelle vere sì', dateOf('32/13/2026') === null && dateOf('31/02/2027') === null && dateOf('29/02/2028') !== null && dateOf('31/12/2026') !== null);
+      setTab('fit'); typeD('40 H7/k6'); insp.mh = '40,010'; insp.ms = '40,0'; insp.open = true; render();
+      ck('v6.4 collaudo H7/k6 albero «40,0» (2 µm sotto il min, letto al decimo): «albero AL LIMITE» e coppia da rimisurare, non «albero FUORI» né «non si recupera»', /albero AL LIMITE/.test($('tol-insp-det').textContent) && !/albero FUORI/.test($('tol-insp-det').textContent) && /Coppia da rimisurare/.test($('tol-insp-det').textContent) && !/non si recupera/.test($('tol-insp-det').textContent));
+      insp.ms = '39,990'; render(); ck('v6.4 collaudo albero 39,990 (12 µm sotto il min, al centesimo): resta FUORI e coppia NON conforme', /albero FUORI/.test($('tol-insp-det').textContent) && /Coppia NON conforme/.test($('tol-insp-det').textContent));
+      insp.mh = ''; insp.ms = ''; insp.open = false; render();
+      lotClear(); ck('v6.4 lotto di coppie incollato con intestazione «N Foro Albero»: intestazione saltata, 2 coppie', lotPairs('N Foro Albero\n40,010 40,008\n40,012 40,009').length === 2);
+      var big = []; for (var bi = 0; bi < 520; bi++) big.push('40,01'); lotAdd(big.join('\n'), '40 H7/k6', true);
+      ck('v6.4 lotto oltre 500 misure: ne tiene 500 e dice che 20 sono rimaste fuori', lotF.m.length === 500 && lotF.cut === 20);
+      lotClear(); setTab('hole'); typeD('40 ef7'); setTab('hole'); typeD('500 H7');
+      ck('v6.4 scheda FORO «500 H7» dopo «40 ef7»: nessun messaggio sull\'albero ef7 rimasto in memoria', !/ef7/.test($('tol-msg').textContent));
+      typeD('25 H7');
       /* v6.1 — il pezzo FUORI dice cosa si può fare; Collaudo nella barra; la frase «buono da … a …» in cima */
       function sumT() { return $('tol-sum-txt').textContent; }
       typeD('25 g6'); $('tol-m').value = '24,998'; render();
@@ -4099,7 +4134,7 @@ var TolISO = (function () {
   }
 
   var API = { limits: limits, fit: fit, dim: dim, formats: formats, parts: parts, devStr: devStr, provenienza: provenienza, NORME: NORME, parse: parse, parseClass: parseClass, mount: mount, setLang: setLang, selfTest: selfTest, uiTest: uiTest, getUI: getUI, printLabel: printLabel, showAlert: showAlert, _fitDrawGeom: fitDrawGeom, _photoLayout: photoLayout, _fav: function () { return { list: fav, add: addFav, del: delFav }; }, _insp: insp, _pressCalc: pressCalc, _pressPreset: pressPreset,
-           _diagramGeom: diagramGeom, measure: checkMeasure, openReport: openRep, reportData: reportData, findFits: findFits, explain: explain, GLOSS: GLOSS, repPrint: false, version: '6.3', refreshSummary: function () { if (root) render(); }, limitNear: limitNear, measRes: measRes, gen2768: gen2768, limitsOf: limitsOf, lotAdd: lotAdd, lotStats: lotStats, reportDate: function () { return rep.data || todayStr(); } };
+           _diagramGeom: diagramGeom, measure: checkMeasure, openReport: openRep, reportData: reportData, findFits: findFits, explain: explain, GLOSS: GLOSS, repPrint: false, version: '6.4', refreshSummary: function () { if (root) render(); }, limitNear: limitNear, measRes: measRes, gen2768: gen2768, limitsOf: limitsOf, lotAdd: lotAdd, lotStats: lotStats, reportDate: function () { return rep.data || todayStr(); } };
   return API;
 })();
 /* ══════════ TOL-ISO:JS END ══════════ */
