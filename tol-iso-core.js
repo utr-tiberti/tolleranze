@@ -1,4 +1,4 @@
-/* Generato da Tolleranze_ISO_UTR_6.4.html con estrai_core.py — NON modificare a mano */
+/* Generato da Tolleranze_ISO_UTR_6.6.html con estrai_core.py — NON modificare a mano */
 /* ══════════ TOL-ISO:JS START — da copiare nel calcolatore ══════════
    Modulo autonomo: unica variabile globale = TolISO. Nessuna dipendenza.
    API:  TolISO.limits(kind, letter, grade, D)  → scostamenti/limiti di una classe
@@ -1049,8 +1049,8 @@ var TolISO = (function () {
   /* ── RAPPORTO DI CONTROLLO (v4.0): dati del pezzo + quota, limiti, misura, esito. Testo (WhatsApp), anteprima, stampa A4 solo del rapporto. ── */
   var rep = { azienda: '', pezzo: '', disegno: '', operatore: '', data: '', note: '', strumento: '', U: '', temp: '', cliente: '', ordine: '', lotto: '', qta: '', rev: '', taratura: '', open: false };
   var REP_KEEP = ['azienda', 'pezzo', 'disegno', 'operatore', 'note', 'strumento', 'U', 'cliente', 'ordine', 'lotto', 'qta', 'rev', 'taratura'];   /* v5.0: tutto salvato tranne data e temperatura */
-  var RL = { it: { title: 'RAPPORTO DI CONTROLLO', pezzo: 'Pezzo', disegno: 'Disegno', op: 'Operatore', data: 'Data', note: 'Note', quota: 'Quota', lim: 'Limiti', mis: 'Misura', ctl: 'Controllo', esito: 'ESITO', ok: 'CONFORME', ko: 'NON CONFORME', fitq: 'Accoppiamento', gap: 'Gioco effettivo', itf: 'Interferenza effettiva', teo: 'teorico', pair: 'Coppia', sign: 'Firma operatore', sign2: 'Visto', needM: 'Scrivi prima la misura nel campo «misurato», poi tocca Rapporto.', needF: 'Scrivi prima le misure di foro e albero nel Collaudo, poi tocca Rapporto.', needQ: 'Prima imposta un Ø e una classe di tolleranza.', badM: 'La misura scritta non è valida: correggila (solo il numero in mm), poi tocca Rapporto.', strum: 'Strumento', U: 'Incertezza U estesa (k = 2)', temp: 'Temperatura (annotata)', cliente: 'Cliente', ordine: 'Ordine', gen: 'tolleranze generali ISO 2768-1', numq: 'quota con scostamenti numerici', lotto: 'Lotto / matricola', qta: 'Quantità', rev: 'rev.', cal: 'Taratura valida fino al', pcs: 'Pezzi', piece: 'Pezzo', pairs: 'Coppie', pair: 'Coppia', gapRange: 'Gioco (+) / interferenza (−) effettivo', stats: 'Statistica', lotOk: 'LOTTO CONFORME', lotKo: 'LOTTO NON CONFORME', lotUnc: 'LOTTO NON DECIDIBILE', limz: 'AL LIMITE — non decidibile con questa lettura: rimisurare con uno strumento più fine', no: 'n.', koL: 'non conformi', reMeas: 'da rimisurare', calExp: 'SCADUTA: la taratura vale fino al {d}, il controllo è del {c}', badU: 'L\'incertezza U non è valida: scrivila in µm, solo il numero (es. 2). Se la tua è 0,002 mm, scrivi 2 (oppure «0,002 mm»).', azienda: 'Azienda', uBadV: 'NON VALUTABILE: correggi l\'incertezza U (in µm)', calV: 'NON VALUTABILE: taratura dello strumento scaduta', dateBad: 'Data non capita in «{f}»: «{v}». Scrivila come 14/03/2027, 03/2027 o 2027-03: finché non si legge, la validità non viene controllata.', tFlip: 'a {t} °C, riportata a 20 °C (acciaio, ≈ {x} µm) la misura cambia esito: rimisura a 20 °C', uncT: 'NON DECIDIBILE (temperatura)', uBig: 'U = {U} µm è grande rispetto alla tolleranza ({T} µm): con 2U ≥ tolleranza nessun pezzo può risultare conforme. Serve un metodo di misura migliore.', tBad: 'Temperatura non valida: scrivi solo il numero in °C (es. 22).', tDil: 'Pezzo a {t} °C: un Ø{d} in acciaio è {s} di circa {x} µm rispetto a 20 °C (α = 11,5·10⁻⁶/K). I limiti valgono a 20 °C (ISO 1): misura a 20 °C o tienine conto.', tBig: 'più grande', tSmall: 'più piccolo', out: 'fuori', undec: 'non decidibili', badLot: 'Nel lotto c\'è una misura non valida (in rosso): correggila o toglila, poi tocca Rapporto.', min: 'min', max: 'max', mean: 'media', range: 'campo', nomdev: 'dal nominale', unc: 'NON DECIDIBILE (entro l\'incertezza)', local: 'da due misure locali', ruleL: 'Regola decisionale', rule0: 'senza U: la misura è confrontata con i limiti; se dista da un limite meno di mezza divisione dello strumento (dedotta dalle cifre scritte) l\'esito è AL LIMITE, non decidibile. Incertezza di misura non stimata: per ISO 14253-1 scrivere U', ruleU: 'ISO 14253-1 con U = {U} µm: conforme se dentro i limiti di almeno U, non conforme se fuori di almeno U, altrimenti non decidibile', foot: 'Limiti secondo ISO 286-1:2010 e ISO 286-2:2010, a 20 °C (ISO 1); il modulo è confrontato con tabelle di costruttori (Talide, Walter, EVO: 2930 caselle, 0 errori), non con il testo di ISO 286-2. Strumento di consultazione: per il collaudo fa fede la norma. ISO 2768-1 Tab. 1 trascritta da fonti esterne (solo quote lineari). Non copre il requisito d\'inviluppo Ⓔ e i pollici. App realizzata da NextCore AI Department per UTR Tiberti · utr-tiberti.github.io/tolleranze' },
-             en: { title: 'INSPECTION REPORT', pezzo: 'Part', disegno: 'Drawing', op: 'Inspector', data: 'Date', note: 'Notes', quota: 'Dimension', lim: 'Limits', mis: 'Reading', ctl: 'Check', esito: 'RESULT', ok: 'PASS', ko: 'FAIL', fitq: 'Fit', gap: 'Actual clearance', itf: 'Actual interference', teo: 'theoretical', pair: 'Pair', sign: 'Inspector signature', sign2: 'Approved', needM: 'Type the reading into the «measured» field first, then tap Report.', needF: 'Enter the hole and shaft readings in Inspection first, then tap Report.', needQ: 'Set a Ø and a tolerance class first.', badM: 'The reading entered is not valid: correct it (only the number in mm), then tap Report.', strum: 'Instrument', U: 'Expanded uncertainty U (k = 2)', temp: 'Temperature (noted)', cliente: 'Customer', ordine: 'Order', gen: 'ISO 2768-1 general tolerances', numq: 'dimension with numeric deviations', lotto: 'Lot / serial no.', qta: 'Quantity', rev: 'rev.', cal: 'Calibration due', pcs: 'Parts', piece: 'Part', pairs: 'Pairs', pair: 'Pair', gapRange: 'Actual clearance (+) / interference (−)', stats: 'Statistics', lotOk: 'BATCH PASS', lotKo: 'BATCH FAIL', lotUnc: 'BATCH INCONCLUSIVE', limz: 'BORDERLINE — cannot be decided with this reading: re-measure with a finer instrument', no: 'No.', koL: 'fail', reMeas: 're-measure', calExp: 'EXPIRED: calibration valid until {d}, inspection dated {c}', badU: 'The uncertainty U is not valid: type it in µm, number only (e.g. 2). If yours is 0.002 mm, type 2 (or «0.002 mm»).', azienda: 'Company', uBadV: 'CANNOT BE ASSESSED: fix the uncertainty U (in µm)', calV: 'CANNOT BE ASSESSED: instrument calibration expired', dateBad: 'Date not understood in «{f}»: «{v}». Write it as 14/03/2027, 03/2027 or 2027-03: until it can be read, validity is not checked.', tFlip: 'at {t} °C, brought back to 20 °C (steel, ≈ {x} µm) the reading changes result: re-measure at 20 °C', uncT: 'INCONCLUSIVE (temperature)', uBig: 'U = {U} µm is large compared with the tolerance ({T} µm): with 2U ≥ tolerance no part can be proven to conform. A better measuring method is needed.', tBad: 'Invalid temperature: type only the number in °C (e.g. 22).', tDil: 'Part at {t} °C: a steel Ø{d} is about {x} µm {s} than at 20 °C (α = 11.5·10⁻⁶/K). Limits apply at 20 °C (ISO 1): measure at 20 °C or allow for it.', tBig: 'larger', tSmall: 'smaller', out: 'out', undec: 'inconclusive', badLot: 'The batch contains an invalid reading (in red): correct or remove it, then tap Report.', min: 'min', max: 'max', mean: 'mean', range: 'range', nomdev: 'from nominal', unc: 'INCONCLUSIVE (within the uncertainty)', local: 'from two local readings', ruleL: 'Decision rule', rule0: 'no U: the reading is compared with the limits; if it is closer to a limit than half the instrument division (inferred from the digits typed) the result is BORDERLINE, not decidable. Measurement uncertainty not estimated: enter U for ISO 14253-1', ruleU: 'ISO 14253-1 with U = {U} µm: pass if inside the limits by at least U, fail if outside by at least U, otherwise inconclusive', foot: 'Limits per ISO 286-1:2010 and ISO 286-2:2010, at 20 °C (ISO 1); the module is compared with manufacturers\' tables (Talide, Walter, EVO: 2930 cells, 0 errors), not with the text of ISO 286-2. Reference tool: the standard prevails for inspection. ISO 2768-1 Table 1 transcribed from external sources (linear dimensions only). Does not cover the envelope requirement Ⓔ or inches. App built by NextCore AI Department for UTR Tiberti · utr-tiberti.github.io/tolleranze' } };
+  var RL = { it: { title: 'RAPPORTO DI CONTROLLO', pezzo: 'Pezzo', disegno: 'Disegno', op: 'Operatore', data: 'Data', note: 'Note', quota: 'Quota', lim: 'Limiti', mis: 'Misura', ctl: 'Controllo', esito: 'ESITO', ok: 'CONFORME', ko: 'NON CONFORME', fitq: 'Accoppiamento', gap: 'Gioco effettivo', itf: 'Interferenza effettiva', teo: 'teorico', pair: 'Coppia', sign: 'Firma operatore', sign2: 'Visto', needM: 'Scrivi prima la misura nel campo «misurato», poi tocca Rapporto.', needF: 'Scrivi prima le misure di foro e albero nel Collaudo, poi tocca Rapporto.', needQ: 'Prima imposta un Ø e una classe di tolleranza.', badM: 'La misura scritta non è valida: correggila (solo il numero in mm), poi tocca Rapporto.', strum: 'Strumento', U: 'Incertezza U estesa (k = 2)', temp: 'Temperatura (annotata)', cliente: 'Cliente', ordine: 'Ordine', gen: 'tolleranze generali ISO 2768-1', numq: 'quota con scostamenti numerici', lotto: 'Lotto / matricola', qta: 'Quantità', rev: 'rev.', cal: 'Taratura valida fino al', pcs: 'Pezzi', piece: 'Pezzo', pairs: 'Coppie', pair: 'Coppia', gapRange: 'Gioco (+) / interferenza (−) effettivo', stats: 'Statistica', lotOk: 'LOTTO CONFORME', lotKo: 'LOTTO NON CONFORME', lotUnc: 'LOTTO NON DECIDIBILE', limz: 'AL LIMITE — non decidibile con questa lettura: rimisurare con uno strumento più fine', no: 'n.', koL: 'non conformi', reMeas: 'da rimisurare', calExp: 'SCADUTA: la taratura vale fino al {d}, il controllo è del {c}', badU: 'L\'incertezza U non è valida: scrivila in µm, solo il numero (es. 2). Se la tua è 0,002 mm, scrivi 2 (oppure «0,002 mm»).', azienda: 'Azienda', uBadV: 'NON VALUTABILE: correggi l\'incertezza U (in µm)', calV: 'NON VALUTABILE: taratura dello strumento scaduta', dateBadC: 'Data non capita in «Data»: «{v}». Questa data del controllo non esiste o non si legge: correggila prima di firmare (es. {ex}).', dateV: 'NON VALUTABILE: correggi la data del controllo', dateBad: 'Data non capita in «{f}»: «{v}». Scrivila come 14/03/2027, 03/2027 o 2027-03: finché non si legge, la validità non viene controllata.', tFlip: 'a {t} °C, riportata a 20 °C (acciaio, ≈ {x} µm) la misura cambia esito: rimisura a 20 °C', uncT: 'NON DECIDIBILE (temperatura)', uBig: 'U = {U} µm è grande rispetto alla tolleranza ({T} µm): con 2U ≥ tolleranza nessun pezzo può risultare conforme. Serve un metodo di misura migliore.', tBad: 'Temperatura non valida: scrivi solo il numero in °C (es. 22).', tDil: 'Pezzo a {t} °C: un Ø{d} in acciaio è {s} di circa {x} µm rispetto a 20 °C (α = 11,5·10⁻⁶/K). I limiti valgono a 20 °C (ISO 1): misura a 20 °C o tienine conto.', tBig: 'più grande', tSmall: 'più piccolo', out: 'fuori', undec: 'non decidibili', badLot: 'Nel lotto c\'è una misura non valida (in rosso): correggila o toglila, poi tocca Rapporto.', min: 'min', max: 'max', mean: 'media', range: 'campo', nomdev: 'dal nominale', unc: 'NON DECIDIBILE (entro l\'incertezza)', local: 'da due misure locali', ruleL: 'Regola decisionale', rule0: 'senza U: la misura è confrontata con i limiti; se dista da un limite meno di mezza divisione dello strumento (dedotta dalle cifre scritte) l\'esito è AL LIMITE, non decidibile. Incertezza di misura non stimata: per ISO 14253-1 scrivere U', ruleU: 'ISO 14253-1 con U = {U} µm: conforme se dentro i limiti di almeno U, non conforme se fuori di almeno U, altrimenti non decidibile', foot: 'Limiti secondo ISO 286-1:2010 e ISO 286-2:2010, a 20 °C (ISO 1); il modulo è confrontato con tabelle di costruttori (Talide, Walter, EVO: 2930 caselle, 0 errori), non con il testo di ISO 286-2. Strumento di consultazione: per il collaudo fa fede la norma. ISO 2768-1 Tab. 1 trascritta da fonti esterne (solo quote lineari). Non copre il requisito d\'inviluppo Ⓔ e i pollici. App realizzata da NextCore AI Department per UTR Tiberti · utr-tiberti.github.io/tolleranze' },
+             en: { title: 'INSPECTION REPORT', pezzo: 'Part', disegno: 'Drawing', op: 'Inspector', data: 'Date', note: 'Notes', quota: 'Dimension', lim: 'Limits', mis: 'Reading', ctl: 'Check', esito: 'RESULT', ok: 'PASS', ko: 'FAIL', fitq: 'Fit', gap: 'Actual clearance', itf: 'Actual interference', teo: 'theoretical', pair: 'Pair', sign: 'Inspector signature', sign2: 'Approved', needM: 'Type the reading into the «measured» field first, then tap Report.', needF: 'Enter the hole and shaft readings in Inspection first, then tap Report.', needQ: 'Set a Ø and a tolerance class first.', badM: 'The reading entered is not valid: correct it (only the number in mm), then tap Report.', strum: 'Instrument', U: 'Expanded uncertainty U (k = 2)', temp: 'Temperature (noted)', cliente: 'Customer', ordine: 'Order', gen: 'ISO 2768-1 general tolerances', numq: 'dimension with numeric deviations', lotto: 'Lot / serial no.', qta: 'Quantity', rev: 'rev.', cal: 'Calibration due', pcs: 'Parts', piece: 'Part', pairs: 'Pairs', pair: 'Pair', gapRange: 'Actual clearance (+) / interference (−)', stats: 'Statistics', lotOk: 'BATCH PASS', lotKo: 'BATCH FAIL', lotUnc: 'BATCH INCONCLUSIVE', limz: 'BORDERLINE — cannot be decided with this reading: re-measure with a finer instrument', no: 'No.', koL: 'fail', reMeas: 're-measure', calExp: 'EXPIRED: calibration valid until {d}, inspection dated {c}', badU: 'The uncertainty U is not valid: type it in µm, number only (e.g. 2). If yours is 0.002 mm, type 2 (or «0.002 mm»).', azienda: 'Company', uBadV: 'CANNOT BE ASSESSED: fix the uncertainty U (in µm)', calV: 'CANNOT BE ASSESSED: instrument calibration expired', dateBadC: 'Date not understood in «Date»: «{v}». This inspection date does not exist or cannot be read: correct it before signing (e.g. {ex}).', dateV: 'CANNOT BE ASSESSED: correct the inspection date', dateBad: 'Date not understood in «{f}»: «{v}». Write it as 14/03/2027, 03/2027 or 2027-03: until it can be read, validity is not checked.', tFlip: 'at {t} °C, brought back to 20 °C (steel, ≈ {x} µm) the reading changes result: re-measure at 20 °C', uncT: 'INCONCLUSIVE (temperature)', uBig: 'U = {U} µm is large compared with the tolerance ({T} µm): with 2U ≥ tolerance no part can be proven to conform. A better measuring method is needed.', tBad: 'Invalid temperature: type only the number in °C (e.g. 22).', tDil: 'Part at {t} °C: a steel Ø{d} is about {x} µm {s} than at 20 °C (α = 11.5·10⁻⁶/K). Limits apply at 20 °C (ISO 1): measure at 20 °C or allow for it.', tBig: 'larger', tSmall: 'smaller', out: 'out', undec: 'inconclusive', badLot: 'The batch contains an invalid reading (in red): correct or remove it, then tap Report.', min: 'min', max: 'max', mean: 'mean', range: 'range', nomdev: 'from nominal', unc: 'INCONCLUSIVE (within the uncertainty)', local: 'from two local readings', ruleL: 'Decision rule', rule0: 'no U: the reading is compared with the limits; if it is closer to a limit than half the instrument division (inferred from the digits typed) the result is BORDERLINE, not decidable. Measurement uncertainty not estimated: enter U for ISO 14253-1', ruleU: 'ISO 14253-1 with U = {U} µm: pass if inside the limits by at least U, fail if outside by at least U, otherwise inconclusive', foot: 'Limits per ISO 286-1:2010 and ISO 286-2:2010, at 20 °C (ISO 1); the module is compared with manufacturers\' tables (Talide, Walter, EVO: 2930 cells, 0 errors), not with the text of ISO 286-2. Reference tool: the standard prevails for inspection. ISO 2768-1 Table 1 transcribed from external sources (linear dimensions only). Does not cover the envelope requirement Ⓔ or inches. App built by NextCore AI Department for UTR Tiberti · utr-tiberti.github.io/tolleranze' } };
   function rl(k) { return RL[lang][k]; }
   function loadRep() { try { var r = JSON.parse(localStorage.getItem('tolIso.rep') || 'null'); if (r) REP_KEEP.forEach(function (k) { rep[k] = r[k] || ''; }); } catch (e) {} }
   function saveRep() { try { var o = {}; REP_KEEP.forEach(function (k) { o[k] = rep[k]; }); localStorage.setItem('tolIso.rep', JSON.stringify(o)); } catch (e) {} }
@@ -1107,7 +1107,7 @@ var TolISO = (function () {
     if (calExpired()) w.push(rl('calExp').replace('{d}', rep.taratura).replace('{c}', rep.data || todayStr()));
     var U = repU(); if (U > 0 && Tum > 0 && 2 * U >= Tum - 1e-9) w.push(rl('uBig').replace('{U}', umAbs(U)).replace('{T}', umAbs(Math.round(Tum * 10) / 10)));
     if (String(rep.taratura || '').trim() && !dateOf(rep.taratura, true)) w.push(rl('dateBad').replace('{f}', rl('cal')).replace('{v}', rep.taratura));   /* v5.9 */
-    if (String(rep.data || '').trim() && !dateOf(rep.data, false)) w.push(rl('dateBad').replace('{f}', rl('data')).replace('{v}', rep.data));
+    if (String(rep.data || '').trim() && !dateOf(rep.data, false)) w.push(rl('dateBadC').replace('{v}', rep.data).replace('{ex}', todayStr()));   /* v6.6 (Elisa): la data del CONTROLLO ha il suo messaggio, non quello della scadenza della taratura */
     var rt0 = repTemp(); if (rt0.bad || rt0.v !== null) { var tc = rt0.v;
       if (rt0.bad) w.push(rl('tBad'));
       else if (Math.abs(tc - 20) >= 2 && D0 > 0) { var x = Math.round(D0 * 11.5e-6 * Math.abs(tc - 20) * 1e4) / 10; w.push(rl('tDil').replace('{t}', String(tc).replace('.', lang === 'en' ? '.' : ',')).replace('{d}', fmtD(D0)).replace('{x}', umAbs(x)).replace('{s}', tc > 20 ? rl('tBig') : rl('tSmall'))); } }
@@ -1146,7 +1146,7 @@ var TolISO = (function () {
   function zoneTxt(z, short) { return z === 'ok' ? rl('ok') : (z === 'ko' ? rl('ko') : (z === 'lim' ? (short ? tu('mLim') : rl('limz')) : (short ? tu('mUnc') : rl('unc')))); }
   /* «letta con risoluzione 0,01 mm: a 5 µm dal limite…» — sotto il millesimo la risoluzione si scrive in µm (prima «risoluzione 0 mm») */
   function umFine(v) { var x = String(parseFloat(v.toFixed(3))); return lang === 'it' ? x.replace('.', ',') : x; }   /* v6.0: «mezza divisione (0,1 µm)» a 4 decimali: la metà di 0,1 è 0,05 (Priya, Matteo) */
-  function limHint(res) { return tu('mLimHint').replace('{r}', res > 1 ? tolMm(res) + ' mm' : umFine(res) + ' µm').replace('{h}', umFine(res / 2)); }
+  function limHint(res) { if (res >= 1000) return tu('mLimInt'); return tu('mLimHint').replace('{r}', res > 1 ? tolMm(res) + ' mm' : umFine(res) + ' µm').replace('{h}', umFine(res / 2)); }
   /* limiti con i decimali che servono: una quota «1,5 +0,002/−0,0015» non diventa «−0,002» */
   function mmQ(v, o) { var d = 3, xs = [o.up, o.lo]; xs.forEach(function (x) { var s = String(Math.abs(x)), k = (s.split('.')[1] || '').length; d = Math.max(d, Math.min(3 + k, 6)); }); return num(v, d); }
   /* Dati del rapporto per la situazione corrente: {err} se manca qualcosa, altrimenti {head, rows, ok, cls, verdict} */
@@ -1211,7 +1211,8 @@ var TolISO = (function () {
     }
     rows.push([rl('ruleL'), U > 0 ? rl('ruleU').replace('{U}', umAbs(U)) : rl('rule0')]);
     if (repUraw().bad) { zone = 'unc'; verdict = rl('uBadV'); }   /* v5.6: con U scritta male niente CONFORME stampato */
-    else if (calExpired()) { zone = 'unc'; verdict = rl('calV'); }   /* v5.7: strumento scaduto = esito sospeso (Laura) */
+    else if (calExpired()) { zone = 'unc'; verdict = rl('calV'); }
+    else if (String(rep.data || '').trim() && !dateOf(rep.data, false)) { zone = 'unc'; verdict = rl('dateV'); }   /* v6.6: con una data impossibile niente CONFORME stampato accanto alla firma (Elisa) */   /* v5.7: strumento scaduto = esito sospeso (Laura) */
     else if (repTFlips > 0 && zone === 'unc') {   /* v5.9: la temperatura ribalta l'esito di almeno un pezzo → lo si dice (senza U non può essere altro che la temperatura) */
       var rtF = repTemp(), xT = Math.round(st.D * 11.5e-6 * Math.abs(rtF.v - 20) * 1e4) / 10;
       verdict = (U > 0 ? verdict : verdict.replace(rl('unc'), rl('uncT'))) + ' — ' + rl('tFlip').replace('{t}', String(rtF.v).replace('.', lang === 'en' ? '.' : ',')).replace('{x}', umAbs(xT));
@@ -1238,6 +1239,8 @@ var TolISO = (function () {
     var h = '<table>' + d.rows.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>';
     var wh = (d.warns || []).map(function (w) { return '<div class="esito ko">' + esc(w) + '</div>'; }).join('');
     h += wh + '<div class="esito ' + d.cls + '">' + rl('esito') + ': ' + esc(d.verdict) + '</div>';
+    var dimR = rep.dis ? dimNow() : '';   /* v6.5: disegno quotato allegato (pagina 2 della stampa) */
+    if (dimR) h += '<div class="tol-hint">' + (lang === 'it' ? 'Disegno quotato allegato: esce nella seconda pagina della stampa. ' : 'Dimensioned drawing attached: printed on the second page. ') + '<button type="button" class="tol-chip" data-dimrm="1">' + (lang === 'it' ? 'Togli il disegno' : 'Remove drawing') + '</button></div>';
     $('tol-rep-prev').innerHTML = h;
     var ph = '<h2>' + rl('title') + (rep.azienda ? ' — ' + esc(rep.azienda) : '') + '</h2><table>' + d.head.map(function (r) { return '<tr><th>' + esc(r[0]) + '</th><td>' + esc(r[1] || '') + '</td></tr>'; }).join('') + '</table>';
     var pieceLbl = (d.lot && d.lot.fit ? rl('pair') : rl('piece')) + ' ';
@@ -1254,6 +1257,7 @@ var TolISO = (function () {
     ph += wh + '<div class="esito ' + d.cls + '">' + rl('esito') + ': ' + esc(d.verdict) + '</div>';
     if (d.note) ph += '<p><b>' + rl('note') + ':</b> ' + esc(d.note) + '</p>';
     ph += '<div class="sign"><div>' + rl('sign') + '</div><div>' + rl('sign2') + '</div></div><div class="foot">' + rl('foot') + '</div>';
+    if (dimR) ph += '<div class="tol-rep-dim">' + dimR + '</div>';
     pb.innerHTML = ph;
     box.hidden = false;
   }
@@ -1664,6 +1668,145 @@ var TolISO = (function () {
     photoImg.onerror = function () { photoReady = false; };
     photoImg.src = 'img/sezione.webp';
   }
+  /* ── DISEGNO QUOTATO (v6.5): una tavola da stampare, salvare come immagine o allegare al Rapporto.
+     Unità del disegno = mm sul foglio: largo 180 mm, cioè un A4 verticale con 15 mm di margine stampato al 100 %.
+     Sopra: foro (boccola in sezione) e albero in SCALA NORMALIZZATA (2:1, 1:2 …) scelta perché il Ø stia entro 41 mm; il Ø è in scala,
+     spessore e lunghezza della boccola (1,6 × Ø e 1,2 × Ø) sono proporzioni indicative e il disegno lo dice.
+     Sotto: le zone di tolleranza con un ingrandimento a sua volta normalizzato (1 µm = k mm), le frecce dei due giochi o interferenze
+     estremi (foro min − albero max e foro max − albero min) e il cartiglio con i limiti. Colori fissi (non le variabili del tema) perché
+     la stessa stringa SVG diventa anche immagine PNG. ── */
+  var DIMC = { ink: '#15110c', faint: '#6c6863', blue: '#006bbd', blueDim: '#d8eeff', blueDark: '#00386e', amberDim: '#fee3c5', amberDark: '#7b4300', green: '#00814a', red: '#c92f33' };
+  var DIM_SC = [50, 20, 10, 5, 2, 1, 0.5, 0.2, 0.1, 0.05, 0.02], DIM_K = [5, 2, 1, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001];
+  function dimScaleTxt(sc) { return sc >= 1 ? sc + ':1' : '1:' + Math.round(1 / sc); }
+  function dimGeom(H, S, D) {
+    var sc = DIM_SC[DIM_SC.length - 1], k = DIM_K[DIM_K.length - 1], lo = 0, hi = 0, i;
+    for (i = 0; i < DIM_SC.length; i++) if (D * DIM_SC[i] <= 41 + 1e-9) { sc = DIM_SC[i]; break; }
+    [H, S].forEach(function (z) { if (z) { lo = Math.min(lo, z.lo); hi = Math.max(hi, z.up); } });
+    var span = Math.max(hi - lo, 0.1);
+    for (i = 0; i < DIM_K.length; i++) if (span * DIM_K[i] <= 48 + 1e-9) { k = DIM_K[i]; break; }
+    var r1 = function (v) { return Math.round(v * 10) / 10; };
+    /* a = foro min − albero max (≥ 0 gioco minimo, < 0 interferenza massima); b = foro max − albero min (≥ 0 gioco massimo, < 0 interferenza minima) */
+    return { sc: sc, k: k, lo: lo, hi: hi, Y0: 110, y: function (v) { return 110 + (hi - v) * k; },
+             a: (H && S) ? r1(H.lo - S.up) : null, b: (H && S) ? r1(H.up - S.lo) : null };
+  }
+  function dimGapTxt(v, first) {
+    var it = lang === 'it';
+    if (first) return (v >= 0 ? (it ? 'gioco min ' : 'min clearance ') : (it ? 'interferenza max ' : 'max interference ')) + umAbs(Math.abs(v)) + ' µm';
+    return (v >= 0 ? (it ? 'gioco max ' : 'max clearance ') : (it ? 'interferenza min ' : 'min interference ')) + umAbs(Math.abs(v)) + ' µm';
+  }
+  function dimDevMm(v, half) { return v === 0 ? '0' : (v > 0 ? '+' : '−') + num(Math.abs(v) / 1000, half ? 4 : 3); }
+  function dimDrawing(H, S, D) {
+    if (!H && !S) return '';
+    var it = lang === 'it', g = dimGeom(H, S, D), W = 180, HH = 200, cy = 48, o = '', f2 = function (v) { return (Math.round(v * 100) / 100).toString(); };
+    var FONT = ' font-family="Helvetica, Arial, sans-serif"';
+    function tx(x, y, txt, size, color, anchor, bold, extra) { return '<text x="' + f2(x) + '" y="' + f2(y) + '" font-size="' + size + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + (bold ? ' font-weight="700"' : '') + ' fill="' + color + '"' + (extra || '') + '>' + txt + '</text>'; }
+    function ln(x1, y1, x2, y2, color, w, extra) { return '<line x1="' + f2(x1) + '" y1="' + f2(y1) + '" x2="' + f2(x2) + '" y2="' + f2(y2) + '" stroke="' + color + '" stroke-width="' + w + '"' + (extra || '') + '/>'; }
+    function rc(x, y, w, h, fill, stroke, sw, extra) { return '<rect x="' + f2(x) + '" y="' + f2(y) + '" width="' + f2(w) + '" height="' + f2(Math.max(h, 0.25)) + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '"' + (extra || '') + '/>'; }
+    var HALO = ' paint-order="stroke" stroke="#fff" stroke-width="0.9" stroke-linejoin="round"', AX = ' stroke-dasharray="6 1.2 1 1.2"';
+    var MK = {}; MK[DIMC.blue] = 'b'; MK[DIMC.amberDark] = 'a'; MK[DIMC.green] = 'g'; MK[DIMC.red] = 'r';
+    function dimV(x, y1, y2, color) { var m = 'url(#tolDimA' + (MK[color] || 'b') + ')'; return Math.abs(y2 - y1) > 0.4 ? ln(x, Math.min(y1, y2) + 0.15, x, Math.max(y1, y2) - 0.15, color, 0.25, ' marker-start="' + m + '" marker-end="' + m + '"') : ''; }
+    /* testo lungo la linea di quota, ruotato come nei disegni (si legge da destra); omesso se non ci sta: la quota resta sotto il pezzo */
+    function rotLbl(xBase, len, txt) { var w = txt.length * 0.6 * 3.2; return w <= len - 2 ? tx(xBase, cy, txt, 3.2, DIMC.ink, 'middle', true, ' transform="rotate(-90 ' + f2(xBase) + ' ' + cy + ')"' + HALO) : ''; }
+    var dTxt = 'Ø' + esc(fmtD(D)), q = dTxt + ' ' + (H ? H.letter + H.grade : '') + (H && S ? '/' : '') + (S ? S.letter + S.grade : '');
+    o += '<svg class="tol-dimsvg" xmlns="http://www.w3.org/2000/svg" width="' + W + 'mm" height="' + HH + 'mm" viewBox="0 0 ' + W + ' ' + HH + '" role="img" aria-label="' + (it ? 'Disegno quotato ' : 'Dimensioned drawing ') + q + '"' + FONT + '>';
+    o += '<defs>' + [['b', DIMC.blue], ['a', DIMC.amberDark], ['g', DIMC.green], ['r', DIMC.red]].map(function (m) { return '<marker id="tolDimA' + m[0] + '" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="2.4" markerHeight="2.4" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1.6L10 5L0 8.4Z" fill="' + m[1] + '"/></marker>'; }).join('') +
+         '<pattern id="tolDimH" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="1.6" stroke="' + DIMC.blueDark + '" stroke-width="0.22"/></pattern></defs>';
+    o += '<rect x="0" y="0" width="' + W + '" height="' + HH + '" fill="#fff"/>';
+    o += tx(4, 7, (it ? 'Disegno quotato · scala ' : 'Dimensioned drawing · scale ') + dimScaleTxt(g.sc) + (it ? ' (A4 stampato al 100 %)' : ' (A4 printed at 100 %)'), 3.4, DIMC.ink, 'start', true);
+    o += tx(176, 7, q, 3.4, DIMC.ink, 'end', true);
+    /* ─ sezione ─ */
+    var cols = (H && S) ? [50, 130] : [90], ci = 0, yL = cy + 36;
+    if (H) {
+      var cx = cols[ci++], w = 1.2 * D * g.sc, hb = D * g.sc / 2, ho = 1.6 * D * g.sc / 2, x0 = cx - w / 2;
+      o += rc(x0, cy - ho, w, ho - hb, 'url(#tolDimH)', DIMC.blueDark, 0.35) + rc(x0, cy + hb, w, ho - hb, 'url(#tolDimH)', DIMC.blueDark, 0.35);
+      o += ln(x0 - 4, cy, x0 + w + 4, cy, DIMC.faint, 0.2, AX);
+      o += dimV(cx, cy - hb, cy + hb, DIMC.blue) + rotLbl(cx - 0.9, 2 * hb, dTxt + ' ' + H.letter + H.grade);
+      var hh = isHalf(H);
+      o += tx(cx, yL, (it ? 'Foro ' : 'Hole ') + dTxt + ' ' + H.letter + H.grade, 3.4, DIMC.blueDark, 'middle', true);
+      o += tx(cx, yL + 5, '(' + dimDevMm(H.up, hh) + ' / ' + dimDevMm(H.lo, hh) + ')', 3.1, DIMC.blueDark, 'middle');
+      o += tx(cx, yL + 10, mm(H.min, hh) + ' – ' + mm(H.max, hh), 3.1, DIMC.ink, 'middle');
+    }
+    if (S) {
+      var cx2 = cols[ci++], w2 = 1.2 * D * g.sc, hs = D * g.sc / 2, x2 = cx2 - w2 / 2, xd = x2 + w2 + 5;
+      o += rc(x2, cy - hs, w2, 2 * hs, DIMC.amberDim, DIMC.amberDark, 0.35);
+      o += ln(x2 - 4, cy, x2 + w2 + 4, cy, DIMC.faint, 0.2, AX);
+      o += ln(x2 + w2 + 0.6, cy - hs, xd + 1.5, cy - hs, DIMC.faint, 0.18) + ln(x2 + w2 + 0.6, cy + hs, xd + 1.5, cy + hs, DIMC.faint, 0.18);
+      o += dimV(xd, cy - hs, cy + hs, DIMC.amberDark) + rotLbl(xd + 3.3, 2 * hs, dTxt + ' ' + S.letter + S.grade);
+      var hs2 = isHalf(S);
+      o += tx(cx2, yL, (it ? 'Albero ' : 'Shaft ') + dTxt + ' ' + S.letter + S.grade, 3.4, DIMC.amberDark, 'middle', true);
+      o += tx(cx2, yL + 5, '(' + dimDevMm(S.up, hs2) + ' / ' + dimDevMm(S.lo, hs2) + ')', 3.1, DIMC.amberDark, 'middle');
+      o += tx(cx2, yL + 10, mm(S.min, hs2) + ' – ' + mm(S.max, hs2), 3.1, DIMC.ink, 'middle');
+    }
+    o += ln(4, 100, 176, 100, '#c1bdb7', 0.2);
+    /* ─ particolare: zone di tolleranza ─ */
+    var kTxt = (g.k >= 0.01 ? num(g.k, g.k >= 1 ? 0 : (g.k >= 0.1 ? 1 : 2)) : num(g.k, 3)).replace(/([.,]\d*?)0+$/, '$1').replace(/[.,]$/, '');
+    o += tx(4, 106, (it ? 'Zone di tolleranza · 1 µm = ' : 'Tolerance zones · 1 µm = ') + kTxt + ' mm (' + (it ? 'ingrandimento ×' : 'magnified ×') + Math.round(g.k * 1000) + ')', 3.1, DIMC.ink, 'start', true);
+    var yz = g.y(0), zx = (H && S) ? { h: [50, 72], s: [84, 106] } : { h: [56, 78], s: [56, 78] }, bottom = g.y(g.lo);
+    /* linee di richiamo verso le frecce (sotto i rettangoli) */
+    if (H && S) {
+      o += ln(zx.h[1], g.y(H.lo), 124, g.y(H.lo), DIMC.faint, 0.18, ' stroke-dasharray="0.8 0.8"') + ln(zx.s[1], g.y(S.up), 124, g.y(S.up), DIMC.faint, 0.18, ' stroke-dasharray="0.8 0.8"');
+      o += ln(zx.h[1], g.y(H.up), 134, g.y(H.up), DIMC.faint, 0.18, ' stroke-dasharray="0.8 0.8"') + ln(zx.s[1], g.y(S.lo), 134, g.y(S.lo), DIMC.faint, 0.18, ' stroke-dasharray="0.8 0.8"');
+    }
+    o += ln(8, yz, (H && S) ? 112 : 100, yz, DIMC.ink, 0.35) + tx(8, yz - 1.2, '0 = ' + dTxt, 3, DIMC.ink, 'start', true);
+    if (H) o += rc(zx.h[0], g.y(H.up), zx.h[1] - zx.h[0], g.y(H.lo) - g.y(H.up), DIMC.blueDim, DIMC.blue, 0.3, ' data-dimzone="hole"');
+    if (S) o += rc(zx.s[0], g.y(S.up), zx.s[1] - zx.s[0], g.y(S.lo) - g.y(S.up), DIMC.amberDim, DIMC.amberDark, 0.3, ' data-dimzone="shaft"');
+    var yLab = Math.max(bottom, yz) + 5;
+    if (H) o += tx((zx.h[0] + zx.h[1]) / 2, yLab, (it ? 'foro ' : 'hole ') + H.letter + H.grade, 3, DIMC.blueDark, 'middle', true) + tx((zx.h[0] + zx.h[1]) / 2, yLab + 4.2, um(H.up) + ' / ' + um(H.lo) + ' µm', 3, DIMC.blueDark, 'middle');
+    if (S) { var sx = (zx.s[0] + zx.s[1]) / 2, sy = H ? yLab : yLab + 9; o += tx(sx, sy, (it ? 'albero ' : 'shaft ') + S.letter + S.grade, 3, DIMC.amberDark, 'middle', true) + tx(sx, sy + 4.2, um(S.up) + ' / ' + um(S.lo) + ' µm', 3, DIMC.amberDark, 'middle'); }
+    if (H && S) {
+      var ca = g.a >= 0 ? DIMC.green : DIMC.red, cb = g.b >= 0 ? DIMC.green : DIMC.red;
+      o += dimV(122, g.y(H.lo), g.y(S.up), ca) + dimV(132, g.y(H.up), g.y(S.lo), cb);
+      var ya = (g.y(H.lo) + g.y(S.up)) / 2 + 1.1, yb = (g.y(H.up) + g.y(S.lo)) / 2 + 1.1;
+      /* scritte vicine: quella della freccia lunga (b) sale verso la sua estremità alta, così resta accanto alla sua freccia */
+      if (Math.abs(ya - yb) < 4.6) { var bTop = Math.min(g.y(H.up), g.y(S.lo)) + 3.2; if (ya - bTop >= 4.6) yb = bTop; else if (ya <= yb) yb = ya + 4.6; else ya = yb + 4.6; }
+      o += tx(137, ya, dimGapTxt(g.a, true), 3, ca, 'start', true) + tx(137, yb, dimGapTxt(g.b, false), 3, cb, 'start', true);
+    }
+    /* ─ cartiglio ─ */
+    var by = 170;
+    o += rc(2, by, 176, 28, 'none', DIMC.ink, 0.35);
+    var l1 = q + (H && S ? ' — ' + (it ? 'accoppiamento ' : 'fit: ') + fitTypeTxt(fit(D, H, S)).toLowerCase() : (H ? (it ? ' — foro' : ' — hole') : (it ? ' — albero' : ' — shaft')));
+    var parts = [];
+    if (H) parts.push((it ? 'Foro ' : 'Hole ') + mm(H.min, isHalf(H)) + ' – ' + mm(H.max, isHalf(H)) + ' (IT' + H.grade + ' = ' + umAbs(H.it) + ' µm)');
+    if (S) parts.push((it ? 'Albero ' : 'Shaft ') + mm(S.min, isHalf(S)) + ' – ' + mm(S.max, isHalf(S)) + ' (IT' + S.grade + ' = ' + umAbs(S.it) + ' µm)');
+    o += tx(5, by + 6, l1, 3.4, DIMC.ink, 'start', true) + tx(5, by + 11.5, parts.join(' · '), 3, DIMC.ink, 'start');
+    if (H && S) o += tx(5, by + 16.5, dimGapTxt(g.a, true) + ' · ' + dimGapTxt(g.b, false) + (it ? ' (tra i limiti estremi, a 20 °C)' : ' (between the extreme limits, at 20 °C)'), 3, DIMC.ink, 'start');
+    o += tx(5, by + 21.5, (it ? 'Valori ISO 286-1/-2:2010 · scala ' : 'Values ISO 286-1/-2:2010 · scale ') + dimScaleTxt(g.sc) + (it ? ' sul Ø; spessore e lunghezza della boccola indicativi' : ' on the Ø; bush wall and length are indicative'), 2.6, DIMC.faint, 'start');
+    o += tx(5, by + 25.8, 'UTR Tiberti · ' + (it ? 'Tolleranze ISO 286' : 'ISO 286 Tolerances') + ' v' + API.version + ' · ' + todayStr() + ' · utr-tiberti.github.io/tolleranze', 2.6, DIMC.faint, 'start');
+    return o + '</svg>';
+  }
+  /* disegno della quota corrente (solo ACCOPPIAMENTO, classi valide); '' se non c'è niente da disegnare */
+  function dimNow() {
+    var st = getState(); if (tab !== 'fit' || !(st.D > 0 && st.D <= 500)) return '';
+    var H = st.hole ? limits('hole', st.hole.letter, st.hole.grade, st.D) : null, S = st.shaft ? limits('shaft', st.shaft.letter, st.shaft.grade, st.D) : null;
+    H = H && H.ok ? H : null; S = S && S.ok ? S : null;
+    return (H || S) ? dimDrawing(H, S, st.D) : '';
+  }
+  /* «Salva immagine»: la stessa tavola in PNG 2000 px, condivisa (telefono) o scaricata (computer) */
+  /* v6.6 (collaudo, Davide): il foglio Condividi solo su telefono e tablet (dito, o iPad che si presenta come Mac);
+     sul computer «Salva immagine» scarica il .png, da allegare a una mail. */
+  function dimShareFirst() {
+    var coarse = false; try { coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches); } catch (e) {}
+    return coarse || /iPhone|iPad|iPod|Android/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+  function dimSaveImage(btn) {
+    var svg = dimNow(); if (!svg) { showAlert(lang === 'it' ? 'Prima imposta un Ø e almeno una classe.' : 'Set a Ø and at least one class first.'); return; }
+    var name = (lang === 'it' ? 'disegno_' : 'drawing_') + (currentQuota() || 'quota').replace(/Ø/g, '').replace(/[^\w]+/g, '_') + '.png';
+    var img = new Image(), Wp = 2000, Hp = Math.round(Wp * 200 / 180);
+    img.onload = function () {
+      var c = document.createElement('canvas'); c.width = Wp; c.height = Hp;
+      var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, Wp, Hp); x.drawImage(img, 0, 0, Wp, Hp);
+      c.toBlob(function (b) {
+        if (!b) { showAlert(lang === 'it' ? 'Immagine non creata da questo browser: usa «PDF quotato».' : 'This browser could not create the image: use «Dimensioned PDF».'); return; }
+        var file = null; try { file = new File([b], name, { type: 'image/png' }); } catch (e) {}
+        if (file && dimShareFirst() && navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: name }).catch(function () {}); return; }
+        var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+        if (btn) { var t0 = btn.textContent; btn.textContent = lang === 'it' ? 'salvata' : 'saved'; setTimeout(function () { btn.textContent = t0; }, 1500); }
+      }, 'image/png');
+    };
+    img.onerror = function () { showAlert(lang === 'it' ? 'Immagine non creata da questo browser: usa «PDF quotato».' : 'This browser could not create the image: use «Dimensioned PDF».'); };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
   var PICT = { clearance: '<svg class="pict" viewBox="0 0 26 18"><rect x="1" y="1" width="24" height="16" fill="none" stroke="var(--blue-dark)"/><rect x="1" y="6" width="24" height="6" fill="var(--amber-dark)"/></svg>',
                transition: '<svg class="pict" viewBox="0 0 26 18"><rect x="1" y="1" width="24" height="16" fill="none" stroke="var(--blue-dark)"/><rect x="1" y="4.5" width="24" height="9" fill="var(--amber-dark)"/></svg>',
                interference: '<svg class="pict" viewBox="0 0 26 18"><rect x="1" y="1" width="24" height="16" fill="none" stroke="var(--blue-dark)"/><rect x="1" y="2.5" width="24" height="13" fill="var(--amber-dark)"/><rect x="1" y="2.5" width="24" height="1.5" fill="var(--red)"/><rect x="1" y="14" width="24" height="1.5" fill="var(--red)"/></svg>' };
@@ -1674,9 +1817,9 @@ var TolISO = (function () {
              en: { titleHole: 'HOLE tolerances — upper and lower deviations in µm (1/1000 mm)', titleShaft: 'SHAFT tolerances — upper and lower deviations in µm (1/1000 mm)',
                    band: 'range', bandNo: 'Ø from 0 to 500 mm', bandOf: 'range of Ø', bandOther: 'other range', na: 'not provided', pick: 'tap a cell for the summary', printHole: 'HOLES', printShaft: 'SHAFTS' } };
   TU.it.fixSO = 'si può ancora rettificare: togli da {a} a {b} µm sul diametro (meglio circa {c})'; TU.it.fixHU = 'si può ancora alesare: allarga il diametro da {a} a {b} µm (meglio circa {c})'; TU.it.fixNo = 'non si recupera togliendo materiale'; TU.it.fixHO = 'foro troppo grande: '; TU.it.fixSU = 'albero troppo piccolo: '; TU.it.fixDO = 'se è un albero: togli da {a} a {b} µm sulla quota (meglio circa {c}) · se è un foro: non si recupera togliendo materiale'; TU.it.fixDU = 'se è un foro: allarga da {a} a {b} µm (meglio circa {c}) · se è un albero: non si recupera togliendo materiale';
-  TU.it.bandBig = 'oltre 500 mm le tabelle ISO 286 non ci sono: valgono ± e ISO 2768-1 (fino a 4000 mm)'; TU.it.mIn = 'DENTRO'; TU.it.mOut = 'FUORI'; TU.it.mOver = 'oltre il massimo'; TU.it.mUnder = 'sotto il minimo'; TU.it.mFromMax = 'dal max'; TU.it.mFromMin = 'dal min'; TU.it.mAlso = 'rientra anche in'; TU.it.recent = 'Recenti'; TU.it.share = 'Condividi'; TU.it.shared = 'inviato'; TU.it.clr = 'gioco'; TU.it.trn = 'incerto'; TU.it.itf = 'forzato'; TU.it.mNone = 'nessuna classe della tabella'; TU.it.mRem = 'si possono ancora togliere {x} µm'; TU.it.mRemDim = 'ancora da togliere: albero {s} µm, foro {h} µm'; TU.it.defCls = 'Classe {c} di partenza, non scelta da te: scrivi quella del disegno (es. {q}).'; TU.it.subBand = 'per le lettere a, b, c e r…zc la fascia è'; TU.it.mLim = 'AL LIMITE'; TU.it.mUnc = 'NON DECIDIBILE'; TU.it.mLimHint = 'letta al {r}: a meno di mezza divisione ({h} µm) dal limite non si decide. Rimisura con uno strumento più fine'; TU.it.mDev = 'dal nominale'; TU.it.mPct = 'della tolleranza usata'; TU.it.delRec = 'Togli dai recenti';
+  TU.it.bandBig = 'oltre 500 mm le tabelle ISO 286 non ci sono: valgono ± e ISO 2768-1 (fino a 4000 mm)'; TU.it.mIn = 'DENTRO'; TU.it.mOut = 'FUORI'; TU.it.mOver = 'oltre il massimo'; TU.it.mUnder = 'sotto il minimo'; TU.it.mFromMax = 'dal max'; TU.it.mFromMin = 'dal min'; TU.it.mAlso = 'rientra anche in'; TU.it.recent = 'Recenti'; TU.it.share = 'Condividi'; TU.it.shared = 'inviato'; TU.it.clr = 'gioco'; TU.it.trn = 'incerto'; TU.it.itf = 'forzato'; TU.it.mNone = 'nessuna classe della tabella'; TU.it.mRem = 'si possono ancora togliere {x} µm'; TU.it.mRemDim = 'ancora da togliere: albero {s} µm, foro {h} µm'; TU.it.defCls = 'Classe {c} di partenza, non scelta da te: scrivi quella del disegno (es. {q}).'; TU.it.subBand = 'per le lettere a, b, c e r…zc la fascia è'; TU.it.mLim = 'AL LIMITE'; TU.it.mUnc = 'NON DECIDIBILE'; TU.it.mLimHint = 'letta al {r}: a meno di mezza divisione ({h} µm) dal limite non si decide. Rimisura con uno strumento più fine'; TU.it.mLimInt = 'misura scritta senza decimali, cioè letta al millimetro: non si sa se è dentro. Scrivi tutte le cifre che legge lo strumento (es. 40,000 o 40,02)'; TU.it.mDev = 'dal nominale'; TU.it.mPct = 'della tolleranza usata'; TU.it.delRec = 'Togli dai recenti';
   TU.en.fixSO = 'can still be ground: remove {a} to {b} µm on the diameter (best about {c})'; TU.en.fixHU = 'can still be reamed or bored: enlarge the diameter by {a} to {b} µm (best about {c})'; TU.en.fixNo = 'cannot be recovered by removing material'; TU.en.fixHO = 'hole too large: '; TU.en.fixSU = 'shaft too small: '; TU.en.fixDO = 'if it is a shaft: remove {a} to {b} µm on the dimension (best about {c}) · if it is a hole: cannot be recovered by removing material'; TU.en.fixDU = 'if it is a hole: enlarge by {a} to {b} µm (best about {c}) · if it is a shaft: cannot be recovered by removing material';
-  TU.en.bandBig = 'above 500 mm there are no ISO 286 tables: ± and ISO 2768-1 apply (up to 4000 mm)'; TU.en.mIn = 'IN'; TU.en.mOut = 'OUT'; TU.en.mOver = 'above max'; TU.en.mUnder = 'below min'; TU.en.mFromMax = 'from max'; TU.en.mFromMin = 'from min'; TU.en.mAlso = 'also within'; TU.en.recent = 'Recent'; TU.en.share = 'Share'; TU.en.shared = 'sent'; TU.en.clr = 'clearance'; TU.en.trn = 'transition'; TU.en.itf = 'interference'; TU.en.mNone = 'no chart class'; TU.en.mRem = '{x} µm of stock left to remove'; TU.en.mRemDim = 'stock left to remove: shaft {s} µm, hole {h} µm'; TU.en.defCls = 'Class {c} is the starting one, not chosen by you: type the one on the drawing (e.g. {q}).'; TU.en.subBand = 'for letters a, b, c and r…zc the range is'; TU.en.mLim = 'BORDERLINE'; TU.en.mUnc = 'INCONCLUSIVE'; TU.en.mLimHint = 'read to {r}: within half a division ({h} µm) of the limit it cannot be decided. Re-measure with a finer instrument'; TU.en.mDev = 'from nominal'; TU.en.mPct = 'of tolerance used'; TU.en.delRec = 'Remove from recent';
+  TU.en.bandBig = 'above 500 mm there are no ISO 286 tables: ± and ISO 2768-1 apply (up to 4000 mm)'; TU.en.mIn = 'IN'; TU.en.mOut = 'OUT'; TU.en.mOver = 'above max'; TU.en.mUnder = 'below min'; TU.en.mFromMax = 'from max'; TU.en.mFromMin = 'from min'; TU.en.mAlso = 'also within'; TU.en.recent = 'Recent'; TU.en.share = 'Share'; TU.en.shared = 'sent'; TU.en.clr = 'clearance'; TU.en.trn = 'transition'; TU.en.itf = 'interference'; TU.en.mNone = 'no chart class'; TU.en.mRem = '{x} µm of stock left to remove'; TU.en.mRemDim = 'stock left to remove: shaft {s} µm, hole {h} µm'; TU.en.defCls = 'Class {c} is the starting one, not chosen by you: type the one on the drawing (e.g. {q}).'; TU.en.subBand = 'for letters a, b, c and r…zc the range is'; TU.en.mLim = 'BORDERLINE'; TU.en.mUnc = 'INCONCLUSIVE'; TU.en.mLimHint = 'read to {r}: within half a division ({h} µm) of the limit it cannot be decided. Re-measure with a finer instrument'; TU.en.mLimInt = 'reading typed without decimals, i.e. read to the millimetre: it cannot be told whether it is in. Type all the digits your instrument shows (e.g. 40.000 or 40.02)'; TU.en.mDev = 'from nominal'; TU.en.mPct = 'of tolerance used'; TU.en.delRec = 'Remove from recent';
   function tu(k) { return TU[lang][k]; }
   /* Accoppiamenti consigliati: coppie preferite di ISO 286-1:2010 Appendice A (sistema foro base e albero base).
      Il TIPO (gioco/incerto/forzato) lo calcola il modulo per il Ø corrente; l'uso è indicativo, da pratica d'officina. */
@@ -1767,7 +1910,8 @@ var TolISO = (function () {
     return { v: n, txt: measTxt(raw), res: measRes(raw) };
   }
   /* v5.2: risoluzione implicita della lettura, in µm, dalle cifre scritte: «40,02» → 10 (calibro centesimale), «40,025» → 1, «40» → 1000 */
-  function measRes(raw) { var sR = String(raw).replace(/mm/i, '').replace(/[\s  ]+/g, '').replace(',', '.'), dec = (sR.split('.')[1] || '').length; if (!dec) return 1; return Math.round(1000 / Math.pow(10, dec) * 1000) / 1000; }   /* v5.7: «40» senza decimali si legge 40,000 (risoluzione 1 µm): sul limite esatto è AL LIMITE (prima 0 = CONFORME, Laura) */
+  function measRes(raw) { var sR = String(raw).replace(/mm/i, '').replace(/[\s  ]+/g, '').replace(',', '.'), dec = (sR.split('.')[1] || '').length; if (!dec) return 1000; return Math.round(1000 / Math.pow(10, dec) * 1000) / 1000; }   /* v6.6 (collaudo di accettazione, Sergio): «40» senza decimali è letta AL MILLIMETRO (risoluzione 1000 µm), non a 40,000: chi scrive «40» può aver letto 40,06.
+     Senza U è quindi AL LIMITE su ogni tolleranza sotto 1 mm, e l'avviso chiede di scrivere i decimali (prima v5.7: risoluzione 1 µm → DENTRO) */
   /* la misura come l'ha scritta l'operatore (con almeno 3 decimali): 25,0214 resta 25,0214, non diventa 25,021 = il limite */
   function measTxt(raw) {
     var s = String(raw).replace(/mm/i, '').replace(/[\s  ]+/g, '').replace(/^\+/, '').replace(',', '.');
@@ -2056,6 +2200,7 @@ var TolISO = (function () {
     $('tol-diagram-box').innerHTML = diagram(zones);
     var zh = zones.filter(function (z) { return z.kind === 'hole'; })[0] || null, zs = zones.filter(function (z) { return z.kind === 'shaft'; })[0] || null;
     $('tol-fitdraw-box').innerHTML = (dOk && zones.length) ? (photoReady ? fitDrawingPhoto(zh, zs, st.D) : fitDrawing(zh, zs, st.D)) : '';
+    var ddet = $('tol-dim-det'); if (ddet) { var dShow = dOk && zones.length > 0; ddet.hidden = !dShow; $('tol-dim-box').innerHTML = (dShow && ddet.open) ? dimDrawing(zh, zs, st.D) : ''; }   /* v6.5: disegnato solo se aperto */
     var m = $('tol-msg'); m.innerHTML = msgs.map(esc).join('<br>'); m.classList.toggle('on', msgs.length > 0);
     ['hole', 'shaft'].forEach(function (k) {
       var cur = st[k] ? st[k].letter + st[k].grade : '';
@@ -2257,9 +2402,9 @@ var TolISO = (function () {
     ['tol-find-a', 'tol-find-b'].forEach(function (id) { $(id).addEventListener('input', function () { finder[id === 'tol-find-a' ? 'a' : 'b'] = String(this.value).trim(); finder.all = false; buildFinder(); }); });
     $('tol-find-basis').addEventListener('change', function () { finder.basis = this.value; finder.all = false; buildFinder(); });
     $('tol-find-sort').addEventListener('change', function () { finder.sort = this.value; finder.all = false; buildFinder(); });
-    root.addEventListener('toggle', function (e) { if (e.target && e.target.id === 'tol-find-det') buildFinder(); if (e.target && e.target.id === 'tol-press-det') press.open = e.target.open; if (e.target && e.target.id === 'tol-insp-det') insp.open = e.target.open; }, true);
+    root.addEventListener('toggle', function (e) { if (e.target && e.target.id === 'tol-find-det') buildFinder(); if (e.target && e.target.id === 'tol-press-det') press.open = e.target.open; if (e.target && e.target.id === 'tol-insp-det') insp.open = e.target.open; if (e.target && e.target.id === 'tol-dim-det' && e.target.open) render(); }, true);
     root.addEventListener('click', function (e) {
-      var el = e.target.closest ? e.target.closest('[data-cls],[data-tab],[data-filter],[data-band],[data-copy],[data-share],[data-quick],[data-fit],[data-favdel],[data-recdel],[data-ft],[data-findmore],[data-lotdel],#tol-sum-lot,#tol-lot-add,#tol-lot-clear,#tol-lot-close,#tol-lot-new,#tol-sum-gloss,#tol-fav-btn,#tol-sheet-btn,#tol-rep-btn,#tol-sum-rep,#tol-rep-close,#tol-rep-print,#tol-rep-share,#tol-rep-copy') : null;
+      var el = e.target.closest ? e.target.closest('[data-cls],[data-tab],[data-filter],[data-band],[data-copy],[data-share],[data-quick],[data-fit],[data-favdel],[data-recdel],[data-ft],[data-findmore],[data-lotdel],#tol-sum-lot,#tol-lot-add,#tol-lot-clear,#tol-lot-close,#tol-lot-new,#tol-sum-gloss,#tol-fav-btn,#tol-sheet-btn,#tol-rep-btn,#tol-sum-rep,#tol-rep-close,#tol-rep-print,#tol-rep-share,#tol-rep-copy,#tol-dim-pdf,#tol-dim-img,#tol-dim-rep,[data-dimrm]') : null;
       if (!el || !root.contains(el)) return;
       if (el.id === 'tol-fav-btn') { var q = currentQuota(); if (!q) { TolISO.showAlert(lang === 'it' ? 'Prima imposta un Ø e almeno una classe.' : 'Set a Ø and at least one class first.'); return; } var nm = window.prompt(lang === 'it' ? 'Nome del preferito (es. Perno pinza):' : 'Favourite name (e.g. Gripper pin):', q); if (nm !== null) addFav(nm, q); return; }
       if (el.hasAttribute('data-favdel')) { var fi0 = parseInt(el.getAttribute('data-favdel'), 10), f0 = fav[fi0]; if (f0 && window.confirm((lang === 'it' ? 'Eliminare il preferito «' : 'Delete favourite “') + f0.n + (lang === 'it' ? '»?' : '”?'))) delFav(fi0); return; }
@@ -2281,6 +2426,11 @@ var TolISO = (function () {
       if (el.id === 'tol-rep-share') { var d2 = reportData(); if (d2.err) { showAlert(rl(d2.err)); return; } shareText(reportText(d2), el); return; }
       if (el.id === 'tol-rep-copy') { var d3 = reportData(); if (d3.err) { showAlert(rl(d3.err)); return; } copyText(reportText(d3), el); return; }
       if (el.id === 'tol-sheet-btn') { var pb = document.getElementById('tol-print-btn'); if (pb) pb.click(); return; }
+      /* v6.5: disegno quotato */
+      if (el.id === 'tol-dim-pdf') { var dz = dimNow(); if (!dz) { showAlert(lang === 'it' ? 'Prima imposta un Ø e almeno una classe.' : 'Set a Ø and at least one class first.'); return; } $('tol-dim-print-box').innerHTML = dz; API.dimPrint = true; var pb2 = document.getElementById('tol-print-btn'); if (pb2) pb2.click(); return; }
+      if (el.id === 'tol-dim-img') { dimSaveImage(el); return; }
+      if (el.id === 'tol-dim-rep') { rep.dis = true; if (!openRep()) showAlert(rl(reportData().err) + (lang === 'it' ? ' Il disegno quotato resta allegato: apparirà nel Rapporto.' : ' The dimensioned drawing stays attached: it will appear in the Report.')); return; }
+      if (el.hasAttribute('data-dimrm')) { rep.dis = false; renderRep(); return; }
       if (el.hasAttribute('data-copy')) { copyText(el.getAttribute('data-copy'), el); return; }
       if (el.hasAttribute('data-share')) { shareText(el.getAttribute('data-share'), el); return; }
       if (el.hasAttribute('data-quick')) { applyRecent(el.getAttribute('data-quick')); return; }
@@ -2903,6 +3053,7 @@ var TolISO = (function () {
       var dC = reportData(); ck('v5.9 taratura «marzo 2025» (scaduta) → esito NON VALUTABILE, non più ignorata e CONFORME', /taratura dello strumento scaduta/.test(dC.verdict) && dC.cls === 'unc');
       rep.taratura = 'boh'; dC = reportData(); ck('v5.9 taratura «boh» → avviso «Data non capita in «Taratura valida fino al»»', dC.warns.some(function (w) { return /Data non capita in «Taratura valida fino al»: «boh»/.test(w); }));
       rep.taratura = ''; rep.data = 'ieri'; dC = reportData(); ck('v5.9 data del controllo «ieri» → avviso «Data non capita in «Data»»', dC.warns.some(function (w) { return /Data non capita in «Data»: «ieri»/.test(w); }));
+      rep.data = '31/02/2026'; dC = reportData(); ck('v6.6 data del controllo impossibile «31/02/2026»: avviso «non esiste … correggila prima di firmare» ed esito NON VALUTABILE, non CONFORME (Elisa)', dC.warns.some(function (w) { return /31\/02\/2026.*non esiste o non si legge: correggila prima di firmare/.test(w); }) && /NON VALUTABILE: correggi la data del controllo/.test(dC.verdict) && !dC.ok);
       rep.data = '18/10/2026';
       rep.temp = '28'; dC = reportData();
       ck('v5.9 Ø80 h6, 79,984 a 28 °C: riportata a 20 °C sarebbe 79,9766 (sotto il minimo) → NON DECIDIBILE (temperatura), non CONFORME (Nadia, Diego)', /^NON DECIDIBILE \(temperatura\) — a 28 °C, riportata a 20 °C \(acciaio, ≈ 7,4 µm\)/.test(dC.verdict) && dC.cls === 'unc' && !dC.ok);
@@ -2970,6 +3121,30 @@ var TolISO = (function () {
       ck('v6.4 lotto oltre 500 misure: ne tiene 500 e dice che 20 sono rimaste fuori', lotF.m.length === 500 && lotF.cut === 20);
       lotClear(); setTab('hole'); typeD('40 ef7'); setTab('hole'); typeD('500 H7');
       ck('v6.4 scheda FORO «500 H7» dopo «40 ef7»: nessun messaggio sull\'albero ef7 rimasto in memoria', !/ef7/.test($('tol-msg').textContent));
+      /* v6.6 — dal collaudo di accettazione del 6/12/2026 */
+      ck('v6.6 misura scritta senza decimali = letta al mm (1000 µm), «40,0» al decimo, «40,000» al µm', measRes('40') === 1000 && measRes('40,0') === 100 && measRes('40,000') === 1);
+      typeD('40 js6'); $('tol-m').value = '40'; render();
+      ck('v6.6 «40 js6» misurato «40»: AL LIMITE con «scrivi tutte le cifre», non DENTRO (Sergio)', /AL LIMITE/.test($('tol-sum-txt').textContent) && !/DENTRO/.test($('tol-sum-txt').textContent) && /senza decimali/.test($('tol-sum-txt').textContent));
+      $('tol-m').value = '40,000'; render(); ck('v6.6 «40,000» su 40 js6: DENTRO', /DENTRO/.test($('tol-sum-txt').textContent));
+      typeD('40 ±0,05'); $('tol-m').value = '40'; render(); ck('v6.6 «40 ±0,05» misurato «40»: AL LIMITE, non DENTRO', /AL LIMITE/.test($('tol-sum-txt').textContent) && !/DENTRO/.test($('tol-sum-txt').textContent));
+      $('tol-m').value = ''; typeD('25 H7');
+      ck('v6.6 «Salva immagine»: sul computer (mouse, niente tocco) scarica il file invece di aprire Condividi (Davide)', (function () { var c = false; try { c = window.matchMedia('(pointer: coarse)').matches; } catch (e) {} var t = /iPhone|iPad|iPod|Android/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); return TolISO._dimShareFirst() === (c || t); })());
+      /* v6.5 — disegno quotato */
+      (function () {
+        var H = limits('hole', 'H', 7, 25), S = limits('shaft', 'g', 6, 25), g = dimGeom(H, S, 25);
+        ck('v6.5 disegno quotato 25 H7/g6: scala 1:1 (Ø25 entro 41 mm), 1 µm = 1 mm, gioco min 7 e max 41 µm', g.sc === 1 && g.k === 1 && g.a === 7 && g.b === 41);
+        var gp = dimGeom(H, limits('shaft', 'p', 6, 25), 25), gk = dimGeom(H, limits('shaft', 'k', 6, 25), 25);
+        ck('v6.5 H7/p6: interferenza max 35 e min 1 µm (a = −35, b = −1); H7/k6: interferenza max 15, gioco max 19', gp.a === -35 && gp.b === -1 && gk.a === -15 && gk.b === 19);
+        ck('v6.5 scale normalizzate: Ø3 → 10:1, Ø10 → 2:1, Ø40 → 1:1, Ø200 → 1:5, Ø500 → 1:20', dimGeom(H, null, 3).sc === 10 && dimGeom(H, null, 10).sc === 2 && dimGeom(H, null, 40).sc === 1 && dimGeom(H, null, 200).sc === 0.2 && dimGeom(H, null, 500).sc === 0.05);
+        var t1 = dimDrawing(H, S, 25), t2 = dimDrawing(H, limits('shaft', 'p', 6, 25), 25);
+        ck('v6.5 testo del disegno: limiti, giochi, scala, cartiglio UTR', /25,000 – 25,021/.test(t1) && /24,980 – 24,993/.test(t1) && /gioco min 7 µm/.test(t1) && /gioco max 41 µm/.test(t1) && /scala 1:1/.test(t1) && /UTR Tiberti/.test(t1) && /width="180mm"/.test(t1));
+        ck('v6.5 H7/p6 nel disegno: «interferenza max 35 µm» e «interferenza min 1 µm», niente «gioco»', /interferenza max 35 µm/.test(t2) && /interferenza min 1 µm/.test(t2) && !/gioco m/.test(t2));
+        var zr = function (svg, k) { var m = new RegExp('<rect[^>]*height="([\\d.]+)"[^>]*data-dimzone="' + k + '"').exec(svg); return m ? +m[1] : -1; };
+        ck('v6.5 zona foro alta IT7 × k = 21 mm e zona albero IT6 × k = 13 mm', Math.abs(zr(t1, 'hole') - 21) < 0.01 && Math.abs(zr(t1, 'shaft') - 13) < 0.01);
+        typeD('25 H7/g6'); var dd = $('tol-dim-det'); dd.open = true; render();
+        ck('v6.5 scheda ACCOPPIAMENTO: riquadro «Disegno quotato» visibile e disegnato quando è aperto', !dd.hidden && !!$('tol-dim-box').querySelector('svg.tol-dimsvg'));
+        dd.open = false; render(); ck('v6.5 riquadro chiuso: non disegna (pagina leggera)', !$('tol-dim-box').querySelector('svg'));
+      })();
       typeD('25 H7');
       /* v6.1 — il pezzo FUORI dice cosa si può fare; Collaudo nella barra; la frase «buono da … a …» in cima */
       function sumT() { return $('tol-sum-txt').textContent; }
@@ -3242,7 +3417,7 @@ var TolISO = (function () {
     })();
     /* 9i. v5.2: risoluzione implicita della misura e AL LIMITE */
     (function () {
-      ck('measRes: «40,02» → 10 µm · «40,025» → 1 · «40» → 1 (v5.7: letta come 40,000) · «40.0250» → 0,1', measRes('40,02') === 10 && measRes('40,025') === 1 && measRes('40') === 1 && measRes('40.0250') === 0.1);
+      ck('measRes: «40,02» → 10 µm · «40,025» → 1 · «40» → 1000 (v6.6: letta al mm; v5.7 la leggeva 40,000) · «40.0250» → 0,1', measRes('40,02') === 10 && measRes('40,025') === 1 && measRes('40') === 1000 && measRes('40.0250') === 0.1);
       var H = limits('hole', 'H', 7, 40);
       ck('AL LIMITE (v5.6, meno di mezza divisione): 40,02 al centesimo su 40 H7 (5 µm dal max = mezza divisione) → no; 40,015 → no; 40,03 (5 oltre) → no; 40,028 → sì; 40,025 al millesimo → sì (0 µm); 40,024 al millesimo → no',
          limitNear(checkMeasure(H, 40.02), 10) === false && limitNear(checkMeasure(H, 40.015), 10) === false && limitNear(checkMeasure(H, 40.03), 10) === false && limitNear(checkMeasure(H, 40.028), 10) === true && limitNear(checkMeasure(H, 40.025), 1) === true && limitNear(checkMeasure(H, 40.024), 1) === false);
@@ -3369,7 +3544,7 @@ var TolISO = (function () {
   }
 
   var API = { limits: limits, fit: fit, dim: dim, formats: formats, parts: parts, devStr: devStr, provenienza: provenienza, NORME: NORME, parse: parse, parseClass: parseClass, mount: mount, setLang: setLang, selfTest: selfTest, uiTest: uiTest, getUI: getUI, printLabel: printLabel, showAlert: showAlert, _fitDrawGeom: fitDrawGeom, _photoLayout: photoLayout, _fav: function () { return { list: fav, add: addFav, del: delFav }; }, _insp: insp, _pressCalc: pressCalc, _pressPreset: pressPreset,
-           _diagramGeom: diagramGeom, measure: checkMeasure, openReport: openRep, reportData: reportData, findFits: findFits, explain: explain, GLOSS: GLOSS, repPrint: false, version: '6.4', refreshSummary: function () { if (root) render(); }, limitNear: limitNear, measRes: measRes, gen2768: gen2768, limitsOf: limitsOf, lotAdd: lotAdd, lotStats: lotStats, reportDate: function () { return rep.data || todayStr(); } };
+           _diagramGeom: diagramGeom, measure: checkMeasure, openReport: openRep, reportData: reportData, findFits: findFits, explain: explain, GLOSS: GLOSS, repPrint: false, dimPrint: false, _dimGeom: dimGeom, _dimDrawing: dimDrawing, _dimShareFirst: dimShareFirst, version: '6.6', refreshSummary: function () { if (root) render(); }, limitNear: limitNear, measRes: measRes, gen2768: gen2768, limitsOf: limitsOf, lotAdd: lotAdd, lotStats: lotStats, reportDate: function () { return rep.data || todayStr(); } };
   return API;
 })();
 /* TOL-ISO:JS END */
