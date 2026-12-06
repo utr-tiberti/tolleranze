@@ -1,4 +1,4 @@
-/* Generato da Tolleranze_ISO_UTR_6.7.html con estrai_core.py — NON modificare a mano */
+/* Generato da Tolleranze_ISO_UTR_6.8.html con estrai_core.py — NON modificare a mano */
 /* ══════════ TOL-ISO:JS START — da copiare nel calcolatore ══════════
    Modulo autonomo: unica variabile globale = TolISO. Nessuna dipendenza.
    API:  TolISO.limits(kind, letter, grade, D)  → scostamenti/limiti di una classe
@@ -1683,7 +1683,7 @@ var TolISO = (function () {
     for (i = 0; i < DIM_SC.length; i++) if (D * DIM_SC[i] <= 41 + 1e-9) { sc = DIM_SC[i]; break; }
     [H, S].forEach(function (z) { if (z) { lo = Math.min(lo, z.lo); hi = Math.max(hi, z.up); } });
     var span = Math.max(hi - lo, 0.1);
-    for (i = 0; i < DIM_K.length; i++) if (span * DIM_K[i] <= 48 + 1e-9) { k = DIM_K[i]; break; }
+    for (i = 0; i < DIM_K.length; i++) if (span * DIM_K[i] <= 42 + 1e-9) { k = DIM_K[i]; break; }
     var r1 = function (v) { return Math.round(v * 10) / 10; };
     /* a = foro min − albero max (≥ 0 gioco minimo, < 0 interferenza massima); b = foro max − albero min (≥ 0 gioco massimo, < 0 interferenza minima) */
     return { sc: sc, k: k, lo: lo, hi: hi, Y0: 110, y: function (v) { return 110 + (hi - v) * k; },
@@ -1695,6 +1695,21 @@ var TolISO = (function () {
     return (v >= 0 ? (it ? 'gioco max ' : 'max clearance ') : (it ? 'interferenza min ' : 'min interference ')) + umAbs(Math.abs(v)) + ' µm';
   }
   function dimDevMm(v, half) { return v === 0 ? '0' : (v > 0 ? '+' : '−') + num(Math.abs(v) / 1000, half ? 4 : 3); }
+  /* v6.8: simbolo del metodo di proiezione E (primo diedro, ISO 5456-2, quello europeo): tronco di cono con la base piccola a sinistra,
+     a destra la vista da sinistra (due cerchi). Centro (cx, cy), cerchio grande Ø5, piccolo Ø2,5, lunghezza 5 (proporzioni della norma con h = 2,5). */
+  function dimProjE(cx, cy) {
+    var d = 5, dd = 2.5, L = 5, g = 2.5, x0 = cx - (L + g + d) / 2, xc = x0 + L + g + d / 2, w = ' fill="none" stroke="' + DIMC.ink + '" stroke-width="0.25"', ax = ' stroke="' + DIMC.ink + '" stroke-width="0.18" stroke-dasharray="2 0.6 0.4 0.6"';
+    return '<g data-dimproj="E"><path d="M' + x0 + ' ' + (cy - dd / 2) + 'L' + (x0 + L) + ' ' + (cy - d / 2) + 'L' + (x0 + L) + ' ' + (cy + d / 2) + 'L' + x0 + ' ' + (cy + dd / 2) + 'Z"' + w + '/>' +
+           '<circle cx="' + xc + '" cy="' + cy + '" r="' + d / 2 + '"' + w + '/><circle cx="' + xc + '" cy="' + cy + '" r="' + dd / 2 + '"' + w + '/>' +
+           '<line x1="' + (x0 - 1) + '" y1="' + cy + '" x2="' + (xc + d / 2 + 1) + '" y2="' + cy + '"' + ax + '/><line x1="' + xc + '" y1="' + (cy - d / 2 - 1) + '" x2="' + xc + '" y2="' + (cy + d / 2 + 1) + '"' + ax + '/></g>';
+  }
+  /* v6.8: campi del cartiglio scritti dall'utente (N. disegno, Rev., Disegnato da), ricordati sul dispositivo; vuoti = da compilare a mano */
+  var dimCI = null;
+  function dimInfo() {
+    if (!dimCI) { dimCI = { num: '', rev: '', by: '' }; try { var j = JSON.parse(localStorage.getItem('tolIso.dimCI') || '{}'); ['num', 'rev', 'by'].forEach(function (k) { if (typeof j[k] === 'string') dimCI[k] = j[k].slice(0, 40); }); } catch (e) {} }
+    return dimCI;
+  }
+  function dimInfoSet(k, v) { dimInfo()[k] = String(v || '').slice(0, 40); try { localStorage.setItem('tolIso.dimCI', JSON.stringify(dimCI)); } catch (e) {} }
   function dimDrawing(H, S, D) {
     if (!H && !S) return '';
     var it = lang === 'it', g = dimGeom(H, S, D), W = 180, HH = 200, cy = 48, o = '', f2 = function (v) { return (Math.round(v * 100) / 100).toString(); };
@@ -1706,72 +1721,82 @@ var TolISO = (function () {
     var MK = {}; MK[DIMC.blue] = 'b'; MK[DIMC.amberDark] = 'a'; MK[DIMC.green] = 'g'; MK[DIMC.red] = 'r';
     function dimV(x, y1, y2, color) { var m = 'url(#tolDimA' + (MK[color] || 'b') + ')'; return Math.abs(y2 - y1) > 0.4 ? ln(x, Math.min(y1, y2) + 0.15, x, Math.max(y1, y2) - 0.15, color, 0.25, ' marker-start="' + m + '" marker-end="' + m + '"') : ''; }
     /* testo lungo la linea di quota, ruotato come nei disegni (si legge da destra); omesso se non ci sta: la quota resta sotto il pezzo */
-    function rotLbl(xBase, len, txt) { var w = txt.length * 0.6 * 3.2; return w <= len - 2 ? tx(xBase, cy, txt, 3.2, DIMC.ink, 'middle', true, ' transform="rotate(-90 ' + f2(xBase) + ' ' + cy + ')"' + HALO) : ''; }
+    function rotLbl(xBase, len, txt) { var w = txt.length * 0.6 * 3.5; return w <= len - 2 ? tx(xBase, cy, txt, 3.5, DIMC.ink, 'middle', true, ' transform="rotate(-90 ' + f2(xBase) + ' ' + cy + ')"' + HALO) : ''; }
     var dTxt = 'Ø' + esc(fmtD(D)), q = dTxt + ' ' + (H ? H.letter + H.grade : '') + (H && S ? '/' : '') + (S ? S.letter + S.grade : '');
     o += '<svg class="tol-dimsvg" xmlns="http://www.w3.org/2000/svg" width="' + W + 'mm" height="' + HH + 'mm" viewBox="0 0 ' + W + ' ' + HH + '" role="img" aria-label="' + (it ? 'Disegno quotato ' : 'Dimensioned drawing ') + q + '"' + FONT + '>';
     o += '<defs>' + [['b', DIMC.blue], ['a', DIMC.amberDark], ['g', DIMC.green], ['r', DIMC.red]].map(function (m) { return '<marker id="tolDimA' + m[0] + '" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="2.4" markerHeight="2.4" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1.6L10 5L0 8.4Z" fill="' + m[1] + '"/></marker>'; }).join('') +
-         '<pattern id="tolDimH" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="1.6" stroke="' + DIMC.blueDark + '" stroke-width="0.22"/></pattern></defs>';
+         '<pattern id="tolDimH" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="1.6" stroke="' + DIMC.blueDark + '" stroke-width="0.25"/></pattern></defs>';
     o += '<rect x="0" y="0" width="' + W + '" height="' + HH + '" fill="#fff"/>';
-    o += tx(4, 7, (it ? 'Disegno quotato · scala ' : 'Dimensioned drawing · scale ') + dimScaleTxt(g.sc) + (it ? ' (A4 stampato al 100 %)' : ' (A4 printed at 100 %)'), 3.4, DIMC.ink, 'start', true);
-    o += tx(176, 7, q, 3.4, DIMC.ink, 'end', true);
+    o += tx(4, 7, (it ? 'Disegno quotato · scala ' : 'Dimensioned drawing · scale ') + dimScaleTxt(g.sc) + (it ? ' (A4 stampato al 100 %)' : ' (A4 printed at 100 %)'), 3.5, DIMC.ink, 'start', true);
+    o += tx(176, 7, q, 3.5, DIMC.ink, 'end', true);
     /* ─ sezione ─ */
     var cols = (H && S) ? [50, 130] : [90], ci = 0, yL = cy + 37.5;  /* v6.6: 1,5 mm in più, la parete del foro a Ø×scala = 41 non tocca la scritta (Davide) */
     if (H) {
       var cx = cols[ci++], w = 1.2 * D * g.sc, hb = D * g.sc / 2, ho = 1.6 * D * g.sc / 2, x0 = cx - w / 2;
-      o += rc(x0, cy - ho, w, ho - hb, 'url(#tolDimH)', DIMC.blueDark, 0.35) + rc(x0, cy + hb, w, ho - hb, 'url(#tolDimH)', DIMC.blueDark, 0.35);
-      o += ln(x0 - 4, cy, x0 + w + 4, cy, DIMC.faint, 0.2, AX);
+      o += rc(x0, cy - ho, w, ho - hb, 'url(#tolDimH)', DIMC.blueDark, 0.5) + rc(x0, cy + hb, w, ho - hb, 'url(#tolDimH)', DIMC.blueDark, 0.5);
+      o += ln(x0 - 4, cy, x0 + w + 4, cy, DIMC.faint, 0.25, AX);
       o += dimV(cx, cy - hb, cy + hb, DIMC.blue) + rotLbl(cx - 0.9, 2 * hb, dTxt + ' ' + H.letter + H.grade);
       var hh = isHalf(H);
-      o += tx(cx, yL, (it ? 'Foro ' : 'Hole ') + dTxt + ' ' + H.letter + H.grade, 3.4, DIMC.blueDark, 'middle', true);
-      o += tx(cx, yL + 5, '(' + dimDevMm(H.up, hh) + ' / ' + dimDevMm(H.lo, hh) + ')', 3.1, DIMC.blueDark, 'middle');
-      o += tx(cx, yL + 10, mm(H.min, hh) + ' – ' + mm(H.max, hh), 3.1, DIMC.ink, 'middle');
+      o += tx(cx, yL, (it ? 'Foro ' : 'Hole ') + dTxt + ' ' + H.letter + H.grade, 3.5, DIMC.blueDark, 'middle', true);
+      o += tx(cx, yL + 5, '(' + dimDevMm(H.up, hh) + ' / ' + dimDevMm(H.lo, hh) + ')', 3.5, DIMC.blueDark, 'middle');
+      o += tx(cx, yL + 10, mm(H.min, hh) + ' – ' + mm(H.max, hh), 3.5, DIMC.ink, 'middle');
     }
     if (S) {
       var cx2 = cols[ci++], w2 = 1.2 * D * g.sc, hs = D * g.sc / 2, x2 = cx2 - w2 / 2, xd = x2 + w2 + 5;
-      o += rc(x2, cy - hs, w2, 2 * hs, DIMC.amberDim, DIMC.amberDark, 0.35);
-      o += ln(x2 - 4, cy, x2 + w2 + 4, cy, DIMC.faint, 0.2, AX);
-      o += ln(x2 + w2 + 0.6, cy - hs, xd + 1.5, cy - hs, DIMC.faint, 0.18) + ln(x2 + w2 + 0.6, cy + hs, xd + 1.5, cy + hs, DIMC.faint, 0.18);
+      o += rc(x2, cy - hs, w2, 2 * hs, DIMC.amberDim, DIMC.amberDark, 0.5);
+      o += ln(x2 - 4, cy, x2 + w2 + 4, cy, DIMC.faint, 0.25, AX);
+      o += ln(x2 + w2 + 0.6, cy - hs, xd + 1.5, cy - hs, DIMC.faint, 0.25) + ln(x2 + w2 + 0.6, cy + hs, xd + 1.5, cy + hs, DIMC.faint, 0.25);
       o += dimV(xd, cy - hs, cy + hs, DIMC.amberDark) + rotLbl(xd + 3.3, 2 * hs, dTxt + ' ' + S.letter + S.grade);
       var hs2 = isHalf(S);
-      o += tx(cx2, yL, (it ? 'Albero ' : 'Shaft ') + dTxt + ' ' + S.letter + S.grade, 3.4, DIMC.amberDark, 'middle', true);
-      o += tx(cx2, yL + 5, '(' + dimDevMm(S.up, hs2) + ' / ' + dimDevMm(S.lo, hs2) + ')', 3.1, DIMC.amberDark, 'middle');
-      o += tx(cx2, yL + 10, mm(S.min, hs2) + ' – ' + mm(S.max, hs2), 3.1, DIMC.ink, 'middle');
+      o += tx(cx2, yL, (it ? 'Albero ' : 'Shaft ') + dTxt + ' ' + S.letter + S.grade, 3.5, DIMC.amberDark, 'middle', true);
+      o += tx(cx2, yL + 5, '(' + dimDevMm(S.up, hs2) + ' / ' + dimDevMm(S.lo, hs2) + ')', 3.5, DIMC.amberDark, 'middle');
+      o += tx(cx2, yL + 10, mm(S.min, hs2) + ' – ' + mm(S.max, hs2), 3.5, DIMC.ink, 'middle');
     }
-    o += ln(4, 100, 176, 100, '#c1bdb7', 0.2);
+    o += ln(4, 100, 176, 100, '#c1bdb7', 0.25);
     /* ─ particolare: zone di tolleranza ─ */
     var kTxt = (g.k >= 0.01 ? num(g.k, g.k >= 1 ? 0 : (g.k >= 0.1 ? 1 : 2)) : num(g.k, 3)).replace(/([.,]\d*?)0+$/, '$1').replace(/[.,]$/, '');
-    o += tx(4, 106, (it ? 'Zone di tolleranza · 1 µm = ' : 'Tolerance zones · 1 µm = ') + kTxt + ' mm (' + (it ? 'ingrandimento ×' : 'magnified ×') + Math.round(g.k * 1000) + ')', 3.1, DIMC.ink, 'start', true);
-    var yz = g.y(0), zx = (H && S) ? { h: [50, 72], s: [84, 106] } : { h: [56, 78], s: [56, 78] }, bottom = g.y(g.lo);
+    o += tx(4, 106, (it ? 'Zone di tolleranza · 1 µm = ' : 'Tolerance zones · 1 µm = ') + kTxt + ' mm (' + (it ? 'ingrandimento ×' : 'magnified ×') + Math.round(g.k * 1000) + ')', 3.5, DIMC.ink, 'start', true);
+    var yz = g.y(0), zx = (H && S) ? { h: [44, 66], s: [78, 100] } : { h: [56, 78], s: [56, 78] }, bottom = g.y(g.lo);
     /* linee di richiamo verso le frecce (sotto i rettangoli) */
     if (H && S) {
-      o += ln(zx.h[1], g.y(H.lo), 124, g.y(H.lo), DIMC.faint, 0.18, ' stroke-dasharray="0.8 0.8"') + ln(zx.s[1], g.y(S.up), 124, g.y(S.up), DIMC.faint, 0.18, ' stroke-dasharray="0.8 0.8"');
-      o += ln(zx.h[1], g.y(H.up), 134, g.y(H.up), DIMC.faint, 0.18, ' stroke-dasharray="0.8 0.8"') + ln(zx.s[1], g.y(S.lo), 134, g.y(S.lo), DIMC.faint, 0.18, ' stroke-dasharray="0.8 0.8"');
+      o += ln(zx.h[1], g.y(H.lo), 118, g.y(H.lo), DIMC.faint, 0.25, ' stroke-dasharray="0.8 0.8"') + ln(zx.s[1], g.y(S.up), 118, g.y(S.up), DIMC.faint, 0.25, ' stroke-dasharray="0.8 0.8"');
+      o += ln(zx.h[1], g.y(H.up), 128, g.y(H.up), DIMC.faint, 0.25, ' stroke-dasharray="0.8 0.8"') + ln(zx.s[1], g.y(S.lo), 128, g.y(S.lo), DIMC.faint, 0.25, ' stroke-dasharray="0.8 0.8"');
     }
-    o += ln(8, yz, (H && S) ? 112 : 100, yz, DIMC.ink, 0.35) + tx(8, yz - 1.2, '0 = ' + dTxt, 3, DIMC.ink, 'start', true);
-    if (H) o += rc(zx.h[0], g.y(H.up), zx.h[1] - zx.h[0], g.y(H.lo) - g.y(H.up), DIMC.blueDim, DIMC.blue, 0.3, ' data-dimzone="hole"');
-    if (S) o += rc(zx.s[0], g.y(S.up), zx.s[1] - zx.s[0], g.y(S.lo) - g.y(S.up), DIMC.amberDim, DIMC.amberDark, 0.3, ' data-dimzone="shaft"');
+    o += ln(8, yz, (H && S) ? 106 : 100, yz, DIMC.ink, 0.5) + tx(8, yz - 1.2 < 110.5 ? yz + 4.2 : yz - 1.2, '0 = ' + dTxt, 3.5, DIMC.ink, 'start', true);
+    if (H) o += rc(zx.h[0], g.y(H.up), zx.h[1] - zx.h[0], g.y(H.lo) - g.y(H.up), DIMC.blueDim, DIMC.blue, 0.25, ' data-dimzone="hole"');
+    if (S) o += rc(zx.s[0], g.y(S.up), zx.s[1] - zx.s[0], g.y(S.lo) - g.y(S.up), DIMC.amberDim, DIMC.amberDark, 0.25, ' data-dimzone="shaft"');
     var yLab = Math.max(bottom, yz) + 5;
-    if (H) o += tx((zx.h[0] + zx.h[1]) / 2, yLab, (it ? 'foro ' : 'hole ') + H.letter + H.grade, 3, DIMC.blueDark, 'middle', true) + tx((zx.h[0] + zx.h[1]) / 2, yLab + 4.2, um(H.up) + ' / ' + um(H.lo) + ' µm', 3, DIMC.blueDark, 'middle');
-    if (S) { var sx = (zx.s[0] + zx.s[1]) / 2, sy = H ? yLab : yLab + 9; o += tx(sx, sy, (it ? 'albero ' : 'shaft ') + S.letter + S.grade, 3, DIMC.amberDark, 'middle', true) + tx(sx, sy + 4.2, um(S.up) + ' / ' + um(S.lo) + ' µm', 3, DIMC.amberDark, 'middle'); }
+    if (H) o += tx((zx.h[0] + zx.h[1]) / 2, yLab, (it ? 'foro ' : 'hole ') + H.letter + H.grade, 3.5, DIMC.blueDark, 'middle', true) + tx((zx.h[0] + zx.h[1]) / 2, yLab + 4.6, um(H.up) + ' / ' + um(H.lo) + ' µm', 3.5, DIMC.blueDark, 'middle');
+    if (S) { var sx = (zx.s[0] + zx.s[1]) / 2, sy = yLab; o += tx(sx, sy, (it ? 'albero ' : 'shaft ') + S.letter + S.grade, 3.5, DIMC.amberDark, 'middle', true) + tx(sx, sy + 4.6, um(S.up) + ' / ' + um(S.lo) + ' µm', 3.5, DIMC.amberDark, 'middle'); }
     if (H && S) {
       var ca = g.a >= 0 ? DIMC.green : DIMC.red, cb = g.b >= 0 ? DIMC.green : DIMC.red;
-      o += dimV(122, g.y(H.lo), g.y(S.up), ca) + dimV(132, g.y(H.up), g.y(S.lo), cb);
+      o += dimV(116, g.y(H.lo), g.y(S.up), ca) + dimV(126, g.y(H.up), g.y(S.lo), cb);
       var ya = (g.y(H.lo) + g.y(S.up)) / 2 + 1.1, yb = (g.y(H.up) + g.y(S.lo)) / 2 + 1.1;
       /* scritte vicine: quella della freccia lunga (b) sale verso la sua estremità alta, così resta accanto alla sua freccia */
-      if (Math.abs(ya - yb) < 4.6) { var bTop = Math.min(g.y(H.up), g.y(S.lo)) + 3.2; if (ya - bTop >= 4.6) yb = bTop; else if (ya <= yb) yb = ya + 4.6; else ya = yb + 4.6; }
-      o += tx(137, ya, dimGapTxt(g.a, true), 3, ca, 'start', true) + tx(137, yb, dimGapTxt(g.b, false), 3, cb, 'start', true);
+      if (Math.abs(ya - yb) < 5.2) { var bTop = Math.min(g.y(H.up), g.y(S.lo)) + 3.6; if (ya - bTop >= 5.2) yb = bTop; else if (ya <= yb) yb = ya + 5.2; else ya = yb + 5.2; }
+      o += tx(131, ya, dimGapTxt(g.a, true), 3.5, ca, 'start', true) + tx(131, yb, dimGapTxt(g.b, false), 3.5, cb, 'start', true);
     }
-    /* ─ cartiglio ─ */
-    var by = 170;
-    o += rc(2, by, 176, 28, 'none', DIMC.ink, 0.35);
+    /* ─ cartiglio (v6.8): testo sopra, sotto la riga dei campi come nei cartigli ISO 7200: scala, metodo di proiezione, n. disegno, revisione, disegnato da, data ─ */
+    var by = 164, CI = dimInfo();
+    o += rc(2, by, 176, 34, 'none', DIMC.ink, 0.5);
     var l1 = q + (H && S ? ' — ' + (it ? 'accoppiamento ' : 'fit: ') + fitTypeTxt(fit(D, H, S)).toLowerCase() : (H ? (it ? ' — foro' : ' — hole') : (it ? ' — albero' : ' — shaft')));
     var parts = [];
     if (H) parts.push((it ? 'Foro ' : 'Hole ') + mm(H.min, isHalf(H)) + ' – ' + mm(H.max, isHalf(H)) + ' (IT' + H.grade + ' = ' + umAbs(H.it) + ' µm)');
     if (S) parts.push((it ? 'Albero ' : 'Shaft ') + mm(S.min, isHalf(S)) + ' – ' + mm(S.max, isHalf(S)) + ' (IT' + S.grade + ' = ' + umAbs(S.it) + ' µm)');
-    o += tx(5, by + 6, l1, 3.4, DIMC.ink, 'start', true) + tx(5, by + 11.5, parts.join(' · '), 3, DIMC.ink, 'start');
-    if (H && S) o += tx(5, by + 16.5, dimGapTxt(g.a, true) + ' · ' + dimGapTxt(g.b, false) + (it ? ' (tra i limiti estremi, a 20 °C)' : ' (between the extreme limits, at 20 °C)'), 3, DIMC.ink, 'start');
-    o += tx(5, by + 21.5, (it ? 'Valori ISO 286-1/-2:2010 · scala ' : 'Values ISO 286-1/-2:2010 · scale ') + dimScaleTxt(g.sc) + (it ? ' sul Ø; spessore e lunghezza della boccola indicativi' : ' on the Ø; bush wall and length are indicative'), 2.6, DIMC.faint, 'start');
-    o += tx(5, by + 25.8, 'UTR Tiberti · ' + (it ? 'Tolleranze ISO 286' : 'ISO 286 Tolerances') + ' v' + API.version + ' · ' + todayStr() + ' · utr-tiberti.github.io/tolleranze', 2.6, DIMC.faint, 'start');
+    o += tx(5, by + 5, l1, 3.5, DIMC.ink, 'start', true) + tx(5, by + 10, parts.join(' · '), 3.5, DIMC.ink, 'start');
+    if (H && S) o += tx(5, by + 14.6, dimGapTxt(g.a, true) + ' · ' + dimGapTxt(g.b, false) + (it ? ' (tra i limiti estremi, a 20 °C)' : ' (between the extreme limits, at 20 °C)'), 3.5, DIMC.ink, 'start');
+    o += tx(5, by + 18.4, (it ? 'Valori ISO 286-1/-2:2010 · spessore e lunghezza della boccola indicativi · UTR Tiberti, Tolleranze ISO 286 v' : 'Values ISO 286-1/-2:2010 · bush wall and length are indicative · UTR Tiberti, ISO 286 Tolerances v') + API.version + ' · utr-tiberti.github.io/tolleranze', 2.5, DIMC.faint, 'start');
+    var ry = by + 20.4, rh = 13.6, cells = [[22, it ? 'Scala' : 'Scale', dimScaleTxt(g.sc)], [26, it ? 'Proiezione' : 'Projection', ''], [50, it ? 'N. disegno' : 'Drawing no.', CI.num || rep.disegno || ''], [16, 'Rev.', CI.rev], [38, it ? 'Disegnato da' : 'Drawn by', CI.by], [24, it ? 'Data' : 'Date', todayStr()]], xc = 2;
+    o += ln(2, ry, 178, ry, DIMC.ink, 0.5);
+    cells.forEach(function (c, ix) {
+      if (ix) o += ln(xc, ry, xc, ry + rh, DIMC.ink, 0.25);
+      o += tx(xc + 1.5, ry + 3.4, c[1], 2.5, DIMC.faint, 'start');
+      /* testo lungo: prima più piccolo (h 1,8), poi tagliato con «…»; larghezza stimata in grassetto: maiuscole 0,74 del corpo, il resto 0,58 */
+      if (c[2]) { var v = String(c[2]), room = c[0] - 3, wOf = function (z, f) { var w = 0; for (var q2 = 0; q2 < z.length; q2++) w += (/[A-ZÀ-ÖØ-Þ@MW]/.test(z[q2]) ? 0.74 : 0.58) * f; return w; }, fs = wOf(v, 3.5) <= room ? 3.5 : 2.5;
+        while (v.length > 1 && wOf(v, fs) > room) v = v.slice(0, -2) + '…'; o += tx(xc + 1.5, ry + 10.4, esc(v), fs, DIMC.ink, 'start', true, ' data-dimcell="' + ix + '"'); }
+      if (ix === 1) o += dimProjE(xc + 13, ry + 8.6);
+      xc += c[0];
+    });
     return o + '</svg>';
   }
   /* disegno della quota corrente (solo ACCOPPIAMENTO, classi valide); '' se non c'è niente da disegnare */
@@ -2400,6 +2425,9 @@ var TolISO = (function () {
     });
     $('tol-quick').addEventListener('keydown', function (e) { if (e.key === 'Enter') applyQuick(); });
     $('tol-quick').addEventListener('change', applyQuick);
+    /* v6.8: campi del cartiglio del disegno quotato: ridisegna subito la tavola aperta */
+    root.addEventListener('input', function (e) { var el = e.target; if (el && el.hasAttribute && el.hasAttribute('data-dimci')) { dimInfoSet(el.getAttribute('data-dimci'), String(el.value).trim()); var dd = $('tol-dim-det'); if (dd && dd.open && !dd.hidden) $('tol-dim-box').innerHTML = dimNow(); } });
+    [].forEach.call(document.querySelectorAll('[data-dimci]'), function (el) { el.value = dimInfo()[el.getAttribute('data-dimci')] || ''; });
     root.addEventListener('input', function (e) { var el = e.target; if (el && el.hasAttribute && el.hasAttribute('data-rep')) { rep[el.getAttribute('data-rep')] = String(el.value).trim(); saveRep(); if (el.getAttribute('data-rep') === 'U') { renderSummary(getState()); renderLot(); } renderRep(); } });   /* v5.6: U vale subito anche nella barra e nel lotto */
     root.addEventListener('change', function (e) {
       var el = e.target; if (!el || !el.hasAttribute) return;
@@ -3162,6 +3190,31 @@ var TolISO = (function () {
       typeD('40 ±0,05'); $('tol-m').value = '40'; render(); ck('v6.6 «40 ±0,05» misurato «40»: AL LIMITE, non DENTRO', /AL LIMITE/.test($('tol-sum-txt').textContent) && !/DENTRO/.test($('tol-sum-txt').textContent));
       $('tol-m').value = ''; typeD('25 H7');
       ck('v6.6 «Salva immagine»: sul computer (mouse, niente tocco) scarica il file invece di aprire Condividi (Davide)', (function () { var c = false; try { c = window.matchMedia('(pointer: coarse)').matches; } catch (e) {} var t = /iPhone|iPad|iPod|Android/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); return TolISO._dimShareFirst() === (c || t); })());
+      /* v6.8 — disegno quotato più vicino alla norma */
+      (function () {
+        var H = limits('hole', 'H', 7, 25), S = limits('shaft', 'g', 6, 25), t = dimDrawing(H, S, 25);
+        var fs = (t.match(/font-size="([\d.]+)"/g) || []).map(function (x) { return +x.replace(/\D*([\d.]+)\D*/, '$1'); });
+        ck('v6.8 testi del disegno solo nelle altezze ISO 3098 (h 2,5 = corpo 3,5; h 1,8 = corpo 2,5)', fs.length > 20 && fs.every(function (v) { return v === 3.5 || v === 2.5; }));
+        var sw = (t.match(/stroke-width="([\d.]+)"/g) || []).map(function (x) { return +x.replace(/\D*([\d.]+)\D*/, '$1'); });
+        ck('v6.8 linee del disegno: grosse 0,5 e fini 0,25 (ISO 128), assi del simbolo 0,18; aloni bianchi dei testi a parte', sw.every(function (v) { return v === 0.5 || v === 0.25 || v === 0.18 || v === 0.9; }) && /stroke="#[0-9a-fA-F]{3,6}" stroke-width="0.5"/.test(t));
+        ck('v6.8 cartiglio: simbolo del metodo E e campi Scala, Proiezione, N. disegno, Rev., Disegnato da, Data', /data-dimproj="E"/.test(t) && ['Scala', 'Proiezione', 'N. disegno', 'Rev.', 'Disegnato da', 'Data'].every(function (w) { return t.indexOf('>' + w + '<') >= 0; }));
+        var keep = JSON.stringify(dimInfo()), rd = rep.disegno; dimInfoSet('num', ''); rep.disegno = 'R-77';
+        ck('v6.8 N. disegno vuoto: prende quello del Rapporto', /data-dimcell="2">R-77</.test(dimDrawing(H, S, 25)));
+        dimInfoSet('num', 'TAV <12> & B'); dimInfoSet('rev', 'C'); dimInfoSet('by', 'M. Rossi');
+        var t2 = dimDrawing(H, S, 25);
+        ck('v6.8 campi scritti nel cartiglio, con i caratteri speciali protetti', /data-dimcell="2">TAV &lt;12(&gt;|>) &amp; B</.test(t2) && /data-dimcell="3">C</.test(t2) && /data-dimcell="4">M\. Rossi</.test(t2));
+        dimInfoSet('num', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ-0123456789'); var t3 = dimDrawing(H, S, 25);
+        ck('v6.8 numero di disegno lungo: più piccolo e tagliato con «…», non esce dalla casella', /font-size="2.5"[^>]*data-dimcell="2">[A-Z0-9-]+…</.test(t3) && /font-size="3.5"[^>]*data-dimcell="5">/.test(t3));
+        var j = JSON.parse(keep); dimInfoSet('num', j.num); dimInfoSet('rev', j.rev); dimInfoSet('by', j.by); rep.disegno = rd;
+        var host = document.createElement('div'); host.style.cssText = 'position:absolute;left:-9999px;top:0;width:700px'; document.body.appendChild(host); var bad = [];
+        [[25, 'H7', 'g6'], [25, 'H7', 'p6'], [41, 'H7', 'g6'], [3, 'JS6', 'h5'], [480, 'H11', 'c11'], [1, 'H7', 'zc6'], [25, null, 'g6'], [25, 'K7', null]].forEach(function (c) {
+          var h = c[1] ? limits('hole', c[1].replace(/\d+/, ''), +c[1].replace(/\D+/, ''), c[0]) : null, sh = c[2] ? limits('shaft', c[2].replace(/\d+/, ''), +c[2].replace(/\D+/, ''), c[0]) : null;
+          host.innerHTML = dimDrawing(h, sh, c[0]); var bx = [].map.call(host.querySelectorAll('text'), function (x) { return x.getBBox(); });
+          bx.forEach(function (a, i) { if (a.x < 1 || a.x + a.width > 179) bad.push(c.join(' ') + ' fuori'); if (a.y > 101 && a.y < 164 && a.y + a.height > 164) bad.push(c.join(' ') + ' cartiglio');
+            bx.forEach(function (b, k) { if (k > i && a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height - 0.3 && b.y < a.y + a.height - 0.3) bad.push(c.join(' ') + ' sovrapposti'); }); });
+        });
+        host.remove(); ck('v6.8 nessuna scritta sovrapposta, fuori dal foglio o dentro il cartiglio (8 casi, anche Ø1 zc6 e Ø480)', bad.length === 0);
+      })();
       /* v6.5 — disegno quotato */
       (function () {
         var H = limits('hole', 'H', 7, 25), S = limits('shaft', 'g', 6, 25), g = dimGeom(H, S, 25);
@@ -3577,7 +3630,7 @@ var TolISO = (function () {
   }
 
   var API = { limits: limits, fit: fit, dim: dim, formats: formats, parts: parts, devStr: devStr, provenienza: provenienza, NORME: NORME, parse: parse, parseClass: parseClass, mount: mount, setLang: setLang, selfTest: selfTest, uiTest: uiTest, getUI: getUI, printLabel: printLabel, showAlert: showAlert, _fitDrawGeom: fitDrawGeom, _photoLayout: photoLayout, _fav: function () { return { list: fav, add: addFav, del: delFav }; }, _insp: insp, _pressCalc: pressCalc, _pressPreset: pressPreset,
-           _diagramGeom: diagramGeom, measure: checkMeasure, openReport: openRep, reportData: reportData, findFits: findFits, explain: explain, GLOSS: GLOSS, repPrint: false, dimPrint: false, _dimGeom: dimGeom, _dimDrawing: dimDrawing, _dimShareFirst: dimShareFirst, version: '6.7', refreshSummary: function () { if (root) render(); }, limitNear: limitNear, measRes: measRes, gen2768: gen2768, limitsOf: limitsOf, lotAdd: lotAdd, lotStats: lotStats, reportDate: function () { return rep.data || todayStr(); } };
+           _diagramGeom: diagramGeom, measure: checkMeasure, openReport: openRep, reportData: reportData, findFits: findFits, explain: explain, GLOSS: GLOSS, repPrint: false, dimPrint: false, _dimGeom: dimGeom, _dimDrawing: dimDrawing, _dimShareFirst: dimShareFirst, version: '6.8', refreshSummary: function () { if (root) render(); }, limitNear: limitNear, measRes: measRes, gen2768: gen2768, limitsOf: limitsOf, lotAdd: lotAdd, lotStats: lotStats, reportDate: function () { return rep.data || todayStr(); } };
   return API;
 })();
 /* TOL-ISO:JS END */
