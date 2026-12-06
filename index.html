@@ -136,7 +136,7 @@ button, input, select, a, summary { touch-action: manipulation; }
 /* ── v3.0: schede, barra Ø, filtro, schede telefono, riepilogo, stampa ── */
 #tol-table-title { text-transform: none; }
 /* v3.1: misurato, recenti, accoppiamenti consigliati, condividi */
-.tol-mbox .tol-inp { width: 190px; background: var(--surface); }
+.tol-mbox .tol-inp { width: 270px; max-width: 100%; background: var(--surface); }
 .tol-mbox .tol-inp input::placeholder { font-weight: 400; color: var(--text-faint); }
 .tol-recent { display: flex; flex-wrap: nowrap; gap: 5px; align-items: center; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: -4px 0 12px; padding-bottom: 3px; }
 .tol-recent:empty { display: none; }
@@ -164,7 +164,7 @@ details.tol-det > .tol-fits, details.tol-det > .tol-find { border: 1px solid var
 .tol-sum-txt .ok { color: #82e6b3; color: oklch(85% .12 160); font-weight: 700; } .tol-sum-txt .ko { color: #ff948c; color: oklch(80% .15 25); font-weight: 700; }
 .tol-summary { flex-wrap: wrap; } .tol-sum-txt { flex: 1 1 220px; } .tol-summary .tol-chip { flex: none; }
 @media (max-width: 799px), (max-width: 899px) and (max-height: 599px) { body.tol-has-summary { padding-bottom: 150px; } .tol-sum-txt { font-size: 12px; } }
-@media (max-width: 799px), (max-width: 899px) and (max-height: 599px) { .tol-mbox .tol-inp { width: 150px; } }
+@media (max-width: 799px), (max-width: 899px) and (max-height: 599px) { .tol-mbox .tol-inp { width: 270px; max-width: 100%; } }   /* v6.6: prima 150 px, il suggerimento «reading, e.g. 25.012» restava «reading, e.» (James) */
 @media print { .tol-recent, details.tol-det { display: none !important; } }   /* «µm» in maiuscolo diventerebbe «MM» */
 .tol-grid > div { min-width: 0; }   /* le pillole scorrevoli non devono allargare la colonna della griglia */
 .tol-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
@@ -782,7 +782,7 @@ body.tol-typing .tol-summary { display: none; }
     <span data-tx-it="Ispirato al regolo in cartoncino &laquo;Tolleranze ISO&raquo; Talide Utensili. Strumento di consultazione: per il collaudo fa fede la norma." data-tx-en="Inspired by the Talide Utensili cardboard &laquo;ISO Tolerances&raquo; slide chart. Reference tool: the standard prevails for inspection.">Ispirato al regolo in cartoncino &laquo;Tolleranze ISO&raquo; Talide Utensili. Strumento di consultazione: per il collaudo fa fede la norma.</span><br>
 <span id="tol-net-ind"><span class="tol-net" id="tol-net"></span><span id="tol-net-txt">online</span></span> &middot; <span class="tol-check" id="tol-check"></span> &middot; <span class="tol-vp" id="tol-vp"></span><br>
     <span data-tx-it="App realizzata da <b>NextCore AI Department</b> per UTR Tiberti." data-tx-en="App built by <b>NextCore AI Department</b> for UTR Tiberti.">App realizzata da <b>NextCore AI Department</b> per UTR Tiberti.</span><br>
-    Tolleranze ISO UTR v6.6 &middot; <a href="?selftest" style="color:inherit;" data-tx-it="autotest" data-tx-en="self-test">autotest</a> &middot; <a href="verifica/verifica.html" style="color:inherit;" data-tx-it="verifica esterna" data-tx-en="external check">verifica esterna</a> <span id="tol-selftest-out"></span>
+    Tolleranze ISO UTR v6.7 &middot; <a href="?selftest" style="color:inherit;" data-tx-it="autotest" data-tx-en="self-test">autotest</a> &middot; <a href="verifica/verifica.html" style="color:inherit;" data-tx-it="verifica esterna" data-tx-en="external check">verifica esterna</a> <span id="tol-selftest-out"></span>
   </div>
 </div>
 
@@ -2503,7 +2503,7 @@ var TolISO = (function () {
     o += tx(4, 7, (it ? 'Disegno quotato · scala ' : 'Dimensioned drawing · scale ') + dimScaleTxt(g.sc) + (it ? ' (A4 stampato al 100 %)' : ' (A4 printed at 100 %)'), 3.4, DIMC.ink, 'start', true);
     o += tx(176, 7, q, 3.4, DIMC.ink, 'end', true);
     /* ─ sezione ─ */
-    var cols = (H && S) ? [50, 130] : [90], ci = 0, yL = cy + 36;
+    var cols = (H && S) ? [50, 130] : [90], ci = 0, yL = cy + 37.5;  /* v6.6: 1,5 mm in più, la parete del foro a Ø×scala = 41 non tocca la scritta (Davide) */
     if (H) {
       var cx = cols[ci++], w = 1.2 * D * g.sc, hb = D * g.sc / 2, ho = 1.6 * D * g.sc / 2, x0 = cx - w / 2;
       o += rc(x0, cy - ho, w, ho - hb, 'url(#tolDimH)', DIMC.blueDark, 0.35) + rc(x0, cy + hb, w, ho - hb, 'url(#tolDimH)', DIMC.blueDark, 0.35);
@@ -2605,9 +2605,9 @@ var TolISO = (function () {
              en: { titleHole: 'HOLE tolerances — upper and lower deviations in µm (1/1000 mm)', titleShaft: 'SHAFT tolerances — upper and lower deviations in µm (1/1000 mm)',
                    band: 'range', bandNo: 'Ø from 0 to 500 mm', bandOf: 'range of Ø', bandOther: 'other range', na: 'not provided', pick: 'tap a cell for the summary', printHole: 'HOLES', printShaft: 'SHAFTS' } };
   TU.it.fixSO = 'si può ancora rettificare: togli da {a} a {b} µm sul diametro (meglio circa {c})'; TU.it.fixHU = 'si può ancora alesare: allarga il diametro da {a} a {b} µm (meglio circa {c})'; TU.it.fixNo = 'non si recupera togliendo materiale'; TU.it.fixHO = 'foro troppo grande: '; TU.it.fixSU = 'albero troppo piccolo: '; TU.it.fixDO = 'se è un albero: togli da {a} a {b} µm sulla quota (meglio circa {c}) · se è un foro: non si recupera togliendo materiale'; TU.it.fixDU = 'se è un foro: allarga da {a} a {b} µm (meglio circa {c}) · se è un albero: non si recupera togliendo materiale';
-  TU.it.bandBig = 'oltre 500 mm le tabelle ISO 286 non ci sono: valgono ± e ISO 2768-1 (fino a 4000 mm)'; TU.it.mIn = 'DENTRO'; TU.it.mOut = 'FUORI'; TU.it.mOver = 'oltre il massimo'; TU.it.mUnder = 'sotto il minimo'; TU.it.mFromMax = 'dal max'; TU.it.mFromMin = 'dal min'; TU.it.mAlso = 'rientra anche in'; TU.it.recent = 'Recenti'; TU.it.share = 'Condividi'; TU.it.shared = 'inviato'; TU.it.clr = 'gioco'; TU.it.trn = 'incerto'; TU.it.itf = 'forzato'; TU.it.mNone = 'nessuna classe della tabella'; TU.it.mRem = 'si possono ancora togliere {x} µm'; TU.it.mRemDim = 'ancora da togliere: albero {s} µm, foro {h} µm'; TU.it.defCls = 'Classe {c} di partenza, non scelta da te: scrivi quella del disegno (es. {q}).'; TU.it.subBand = 'per le lettere a, b, c e r…zc la fascia è'; TU.it.mLim = 'AL LIMITE'; TU.it.mUnc = 'NON DECIDIBILE'; TU.it.mLimHint = 'letta al {r}: a meno di mezza divisione ({h} µm) dal limite non si decide. Rimisura con uno strumento più fine'; TU.it.mLimInt = 'misura scritta senza decimali, cioè letta al millimetro: non si sa se è dentro. Scrivi tutte le cifre che legge lo strumento (es. 40,000 o 40,02)'; TU.it.mDev = 'dal nominale'; TU.it.mPct = 'della tolleranza usata'; TU.it.delRec = 'Togli dai recenti';
+  TU.it.bandBig = 'oltre 500 mm le tabelle ISO 286 non ci sono: valgono ± e ISO 2768-1 (fino a 4000 mm)'; TU.it.mIn = 'DENTRO'; TU.it.mOut = 'FUORI'; TU.it.mOver = 'oltre il massimo'; TU.it.mUnder = 'sotto il minimo'; TU.it.mFromMax = 'dal max'; TU.it.mFromMin = 'dal min'; TU.it.mAlso = 'rientra anche in'; TU.it.recent = 'Recenti'; TU.it.share = 'Condividi'; TU.it.shared = 'inviato'; TU.it.clr = 'gioco'; TU.it.trn = 'incerto'; TU.it.itf = 'forzato'; TU.it.mNone = 'nessuna classe della tabella'; TU.it.mRem = 'si possono ancora togliere {x} µm'; TU.it.mRemDim = 'ancora da togliere: albero {s} µm, foro {h} µm'; TU.it.defCls = 'Classe {c} di partenza, non scelta da te: scrivi quella del disegno (es. {q}).'; TU.it.subBand = 'per le lettere a, b, c e r\u2060…\u2060zc la fascia è'; TU.it.mLim = 'AL LIMITE'; TU.it.mUnc = 'NON DECIDIBILE'; TU.it.mLimHint = 'letta al {r}: a meno di mezza divisione ({h} µm) dal limite non si decide. Rimisura con uno strumento più fine'; TU.it.mLimInt = 'misura scritta senza decimali, cioè letta al millimetro: non si sa se è dentro. Scrivi tutte le cifre che legge lo strumento (es. 40,000 o 40,02)'; TU.it.mDev = 'dal nominale'; TU.it.mPct = 'della tolleranza usata'; TU.it.delRec = 'Togli dai recenti';
   TU.en.fixSO = 'can still be ground: remove {a} to {b} µm on the diameter (best about {c})'; TU.en.fixHU = 'can still be reamed or bored: enlarge the diameter by {a} to {b} µm (best about {c})'; TU.en.fixNo = 'cannot be recovered by removing material'; TU.en.fixHO = 'hole too large: '; TU.en.fixSU = 'shaft too small: '; TU.en.fixDO = 'if it is a shaft: remove {a} to {b} µm on the dimension (best about {c}) · if it is a hole: cannot be recovered by removing material'; TU.en.fixDU = 'if it is a hole: enlarge by {a} to {b} µm (best about {c}) · if it is a shaft: cannot be recovered by removing material';
-  TU.en.bandBig = 'above 500 mm there are no ISO 286 tables: ± and ISO 2768-1 apply (up to 4000 mm)'; TU.en.mIn = 'IN'; TU.en.mOut = 'OUT'; TU.en.mOver = 'above max'; TU.en.mUnder = 'below min'; TU.en.mFromMax = 'from max'; TU.en.mFromMin = 'from min'; TU.en.mAlso = 'also within'; TU.en.recent = 'Recent'; TU.en.share = 'Share'; TU.en.shared = 'sent'; TU.en.clr = 'clearance'; TU.en.trn = 'transition'; TU.en.itf = 'interference'; TU.en.mNone = 'no chart class'; TU.en.mRem = '{x} µm of stock left to remove'; TU.en.mRemDim = 'stock left to remove: shaft {s} µm, hole {h} µm'; TU.en.defCls = 'Class {c} is the starting one, not chosen by you: type the one on the drawing (e.g. {q}).'; TU.en.subBand = 'for letters a, b, c and r…zc the range is'; TU.en.mLim = 'BORDERLINE'; TU.en.mUnc = 'INCONCLUSIVE'; TU.en.mLimHint = 'read to {r}: within half a division ({h} µm) of the limit it cannot be decided. Re-measure with a finer instrument'; TU.en.mLimInt = 'reading typed without decimals, i.e. read to the millimetre: it cannot be told whether it is in. Type all the digits your instrument shows (e.g. 40.000 or 40.02)'; TU.en.mDev = 'from nominal'; TU.en.mPct = 'of tolerance used'; TU.en.delRec = 'Remove from recent';
+  TU.en.bandBig = 'above 500 mm there are no ISO 286 tables: ± and ISO 2768-1 apply (up to 4000 mm)'; TU.en.mIn = 'IN'; TU.en.mOut = 'OUT'; TU.en.mOver = 'above max'; TU.en.mUnder = 'below min'; TU.en.mFromMax = 'from max'; TU.en.mFromMin = 'from min'; TU.en.mAlso = 'also within'; TU.en.recent = 'Recent'; TU.en.share = 'Share'; TU.en.shared = 'sent'; TU.en.clr = 'clearance'; TU.en.trn = 'transition'; TU.en.itf = 'interference'; TU.en.mNone = 'no chart class'; TU.en.mRem = '{x} µm of stock left to remove'; TU.en.mRemDim = 'stock left to remove: shaft {s} µm, hole {h} µm'; TU.en.defCls = 'Class {c} is the starting one, not chosen by you: type the one on the drawing (e.g. {q}).'; TU.en.subBand = 'for letters a, b, c and r\u2060…\u2060zc the range is'; TU.en.mLim = 'BORDERLINE'; TU.en.mUnc = 'INCONCLUSIVE'; TU.en.mLimHint = 'read to {r}: within half a division ({h} µm) of the limit it cannot be decided. Re-measure with a finer instrument'; TU.en.mLimInt = 'reading typed without decimals, i.e. read to the millimetre: it cannot be told whether it is in. Type all the digits your instrument shows (e.g. 40.000 or 40.02)'; TU.en.mDev = 'from nominal'; TU.en.mPct = 'of tolerance used'; TU.en.delRec = 'Remove from recent';
   function tu(k) { return TU[lang][k]; }
   /* Accoppiamenti consigliati: coppie preferite di ISO 286-1:2010 Appendice A (sistema foro base e albero base).
      Il TIPO (gioco/incerto/forzato) lo calcola il modulo per il Ø corrente; l'uso è indicativo, da pratica d'officina. */
@@ -2938,18 +2938,48 @@ var TolISO = (function () {
     el.classList.toggle('tol-bad', !ok && !big);
   }
 
+  /* v6.6 (collaudo, James): il registro di provenienza tradotto per l'app in inglese. L'originale italiano (NORME, PROVENIENZA) resta
+     il registro ufficiale scritto al controllo di ogni fonte; questa è solo la sua traduzione da mostrare. */
+  var PROV_EN = {
+    ISO_286_1: { stato: 'current (last confirmed 2021); Technical Corrigendum 1:2013 READ and applied (the only numerical change up to 500 mm: ef 18…30 = −28)',
+                 nota: 'used for: IT grades, fundamental deviations, the rule deriving holes from shafts (ES = −ei + Δ) and the definition of fits. Table 4 (fundamental deviations of shafts a…j) read on 24/09/2026: cd, ef, fg are tabulated up to 50 mm and blank above. The other formulas are those of Part 1 applied by the app; the values they give are checked against external sources.' },
+    ISO_2768_1: { stato: 'current (confirmed). Table 1 (linear dimensions) TRANSCRIBED from two concordant external sources (amesweb.info and the HLH Rapid chart, 11/10/2026), NOT from the official text; Tables 2 (chamfers and radii) and 3 (angles) and Part 2 (geometrical H/K/L) are NOT in the module',
+                  nota: 'used for: the general tolerances f/m/c/v for linear dimensions without individual indication, 8 ranges from 0.5 to 4000 mm (in the module up to 500 mm like the rest). «ISO 2768-mK» in the title block: m is for linear dimensions, K for geometrical ones (not covered).' },
+    ISO_286_2: { stato: 'current (last confirmed 2021); Technical Corrigendum 1:2013 exists, NOT compared',
+                 nota: 'used for: the tables of limit deviations. In the module hole values are DERIVED from the shaft tables with the Part 1 rule, not transcribed.' },
+    GEN2768: { tabella: 'general tolerances for linear dimensions (Table 1): ± deviations for classes f, m, c, v in the 8 ranges 0.5…3, 3…6, 6…30, 30…120, 120…400, 400…1000, 1000…2000, 2000…4000 mm', unita: 'mm (±), in the module in µm',
+               algoritmo: 'gen2768(class, D): range with the upper limit included («over X up to Y»), symmetric deviation ±t; v not provided below 3 mm, f not provided above 2000 mm; below 0.5 mm the deviation must be written on the drawing. 2 concordant sources, 30 cells.' },
+    IT: { tabella: 'standard tolerance grades IT01…IT18 for the 13 main size ranges up to 500 mm', unita: 'µm (micrometres)',
+          algoritmo: 'itVal(range, grade) = IT[range][grade+1]; the width of the tolerance zone is this value, used by every class.' },
+    FD_MAIN: { tabella: 'fundamental deviations of shafts for letters d, e, f, g, h, cd, ef, fg (these three up to 50 mm, Table 4 + Cor.1:2013), k, m, n, p (main ranges)',
+               algoritmo: 'letters a…h: the deviation is the UPPER one (es), the lower is es − IT. Letters k…zc: it is the LOWER one (ei), the upper is ei + IT. k applies only to IT4…IT7, otherwise 0.' },
+    FD_FINE: { tabella: 'fundamental deviations of shafts for a, b, c, r, s, t, u, v, x, y, z, za, zb, zc (25 intermediate ranges)',
+               algoritmo: 'as FD_MAIN, but on finer ranges; null = position not provided by the standard for that size → the class is refused instead of interpolated.' },
+    J_SHAFT: { tabella: 'tabulated deviations of position j for shafts (j5, j6, j7, and j8 up to 3 mm)',
+               algoritmo: 'tabulated value = LOWER deviation (ei); the upper is ei + IT. Position j follows no formula: outside these grades the class is refused.' },
+    J_HOLE: { tabella: 'tabulated deviations of position J for holes (J6, J7, J8)', algoritmo: 'tabulated value = UPPER deviation (ES); the lower is ES − IT.' },
+    FORI: { tabella: 'none: holes are DERIVED from shafts with the rule of the standard',
+            algoritmo: 'A…H: EI = −es. K, M, N up to IT8 and P…ZC up to IT7: ES = −ei + Δ, with Δ = IT(grade) − IT(grade−1). Beyond those grades Δ = 0. Exception in the standard: M6 over 250 up to 315 = −9. js/JS = ±IT/2 exactly (old slide charts round to the micron).' },
+    FASCE: { tabella: 'size ranges: 13 main and 25 intermediate, from 0 to 500 mm',
+             algoritmo: 'fineIdx(D) finds the range with the upper limit INCLUDED («over X up to Y»): Ø18 is in range 10…18, Ø18.001 in 18…30. Above 500 mm the module refuses.' }
+  };
+  var PROV_ST_EN = { 'verificato-esterno': 'checked externally', 'derivato': 'derived', 'da-verificare': 'to be checked' };
+  function provTestEn(x) { return String(x).replace(/(\d),(\d)/g, '$1.$2').replace('non prevista', 'not provided').replace('IT righe', 'IT rows').replace('IT crescente per grado', 'IT increasing by grade')
+      .replace('IT non decrescente per fascia', 'IT non-decreasing by range').replace('monotonia', 'monotonicity').replace('ordine', 'order').replace('simmetria', 'symmetry').replace('errore', 'error'); }
   function renderProv() {
     var box = document.getElementById('tol-prov'); if (!box) return;
     var P = provenienza(), L2 = { it: { norma: 'Norma', ediz: 'Edizione', tab: 'Tabella nella norma', un: 'Unità', st: 'Stato', alg: 'Algoritmo', test: 'Test', fonte: 'Fonte, verificata il' },
                                   en: { norma: 'Standard', ediz: 'Edition', tab: 'Table in the standard', un: 'Unit', st: 'Status', alg: 'Algorithm', test: 'Tests', fonte: 'Source, checked on' } }[lang];
-    /* v5.7: il registro di provenienza resta in italiano, com'è stato scritto al controllo di ogni fonte: in inglese lo si dice (Tom) */
-    var h = (lang === 'en' ? '<p class="tol-hint">The detailed provenance record below is kept in Italian, as written when each source was checked; status: <i>derivato</i> = derived from the formulas, <i>verificato-esterno</i> = checked against external tables.</p>' : '') + '<table><tr><th>' + L2.norma + '</th><th>' + L2.ediz + '</th><th>' + L2.fonte + '</th></tr>';
-    Object.keys(P.norme).forEach(function (k) { var n = P.norme[k]; h += '<tr><td class="nm">' + esc(n.sigla) + '</td><td>' + esc(n.edizione) + '</td><td>' + esc(n.fonte) + ' · ' + esc(n.verificato_il) + '<br>' + esc(n.titolo) + '<br><i>' + esc(n.stato) + '</i><br>' + esc(n.nota) + '</td></tr>'; });
+    /* v5.7: il registro resta scritto in italiano; v6.6: in inglese si mostra la sua traduzione PROV_EN, dichiarata (James) */
+    var h = (lang === 'en' ? '<p class="tol-hint">English translation of the provenance record, which is written in Italian when each source is checked. Status: <i>derived</i> = calculated with the rule of the standard, <i>checked externally</i> = compared with external tables.</p>' : '') + '<table><tr><th>' + L2.norma + '</th><th>' + L2.ediz + '</th><th>' + L2.fonte + '</th></tr>';
+    var en = lang === 'en', tr = function (k, f, v) { return en && PROV_EN[k] && PROV_EN[k][f] ? PROV_EN[k][f] : v; };
+    Object.keys(P.norme).forEach(function (k) { var n = P.norme[k]; n = { sigla: n.sigla, edizione: n.edizione, fonte: n.fonte, verificato_il: n.verificato_il, titolo: n.titolo, stato: tr(k, 'stato', n.stato), nota: tr(k, 'nota', n.nota) }; h += '<tr><td class="nm">' + esc(n.sigla) + '</td><td>' + esc(n.edizione) + '</td><td>' + esc(n.fonte) + ' · ' + esc(n.verificato_il) + '<br>' + esc(n.titolo) + '<br><i>' + esc(n.stato) + '</i><br>' + esc(n.nota) + '</td></tr>'; });
     h += '</table><table style="margin-top:10px"><tr><th>' + L2.tab + '</th><th>' + L2.st + '</th><th>' + L2.alg + '</th></tr>';
     Object.keys(P.tabelle).forEach(function (k) {
       var d = P.tabelle[k], cls = d.stato === 'derivato' ? 'der' : (d.stato === 'verificato-esterno' ? 'ver' : '');
+      d = { norma: d.norma, stato: d.stato, test: en ? d.test.map(provTestEn) : d.test, tabella: tr(k, 'tabella', d.tabella), unita: tr(k, 'unita', d.unita), algoritmo: tr(k, 'algoritmo', d.algoritmo), stTxt: en ? (PROV_ST_EN[d.stato] || d.stato) : d.stato };
       h += '<tr><td><span class="nm">' + esc(k) + '</span><br>' + esc(P.norme[d.norma].sigla) + ':' + esc(P.norme[d.norma].edizione) + '<br>' + esc(d.tabella) + '<br>' + L2.un + ': ' + esc(d.unita) +
-           '</td><td class="st ' + cls + '">' + esc(d.stato) + '</td><td>' + esc(d.algoritmo) + '<br><i>' + L2.test + ':</i> ' + d.test.map(function (x) { return '«' + esc(x) + '»'; }).join(' · ') + '</td></tr>';
+           '</td><td class="st ' + cls + '">' + esc(d.stTxt) + '</td><td>' + esc(d.algoritmo) + '<br><i>' + L2.test + ':</i> ' + d.test.map(function (x) { return '«' + esc(x) + '»'; }).join(' · ') + '</td></tr>';
     });
     box.innerHTML = h + '</table>';
   }
@@ -3910,6 +3940,9 @@ var TolISO = (function () {
       lotClear(); setTab('hole'); typeD('40 ef7'); setTab('hole'); typeD('500 H7');
       ck('v6.4 scheda FORO «500 H7» dopo «40 ef7»: nessun messaggio sull\'albero ef7 rimasto in memoria', !/ef7/.test($('tol-msg').textContent));
       /* v6.6 — dal collaudo di accettazione del 6/12/2026 */
+      setLang('en'); var provEn = $('tol-prov').textContent; setLang('it');
+      ck('v6.6 «Where the data comes from» in inglese: niente italiano (da qui, TRASCRITTA, non prevista, verificato-esterno, fascia), stati tradotti, tutte le norme e le 8 tabelle (James)', !/da qui|TRASCRITTA|non prevista|verificato-esterno|derivato|fascia|scostament/.test(provEn) && /checked externally/.test(provEn) && /derived/.test(provEn) && /TRANSCRIBED/.test(provEn) && (provEn.match(/ISO 286-1:2010/g) || []).length >= 5);
+      ck('v6.6 registro di provenienza in italiano invariato', /da qui: gradi IT/.test($('tol-prov').textContent) && /verificato-esterno/.test($('tol-prov').textContent));
       ck('v6.6 misura scritta senza decimali = letta al mm (1000 µm), «40,0» al decimo, «40,000» al µm', measRes('40') === 1000 && measRes('40,0') === 100 && measRes('40,000') === 1);
       typeD('40 js6'); $('tol-m').value = '40'; render();
       ck('v6.6 «40 js6» misurato «40»: AL LIMITE con «scrivi tutte le cifre», non DENTRO (Sergio)', /AL LIMITE/.test($('tol-sum-txt').textContent) && !/DENTRO/.test($('tol-sum-txt').textContent) && /senza decimali/.test($('tol-sum-txt').textContent));
@@ -3981,7 +4014,7 @@ var TolISO = (function () {
       ck('v5.7 Trova 0…12 a Ø20: i gradi 4 tornano quando servono (H4/h4)', findFits(20, { type: 'clearance', min: 0, max: 12, basis: 'hole' }).some(function (r) { return r.hole === 'H4' && r.shaft === 'h4'; }));
       $('tol-gloss-q').value = 'tampone'; renderGlossAns(); ck('v5.7 glossario «tampone» → passa / non passa', /PASSA/.test($('tol-gloss-ans').textContent));
       $('tol-gloss-q').value = ''; renderGlossAns();
-      ck('v5.6 fascia: sotto-fascia detta a parole', $('tol-d').value = '25', render(), /per le lettere a, b, c e r…zc la fascia è/.test($('tol-band').textContent));
+      ck('v5.6 fascia: sotto-fascia detta a parole', $('tol-d').value = '25', render(), /per le lettere a, b, c e r\u2060?…\u2060?zc la fascia è/.test($('tol-band').textContent));
       REP_KEEP.forEach(function (k) { rep[k] = keepR[k]; }); rep.data = keepData; render();
     })();
     /* ripristino */
@@ -4332,7 +4365,7 @@ var TolISO = (function () {
   }
 
   var API = { limits: limits, fit: fit, dim: dim, formats: formats, parts: parts, devStr: devStr, provenienza: provenienza, NORME: NORME, parse: parse, parseClass: parseClass, mount: mount, setLang: setLang, selfTest: selfTest, uiTest: uiTest, getUI: getUI, printLabel: printLabel, showAlert: showAlert, _fitDrawGeom: fitDrawGeom, _photoLayout: photoLayout, _fav: function () { return { list: fav, add: addFav, del: delFav }; }, _insp: insp, _pressCalc: pressCalc, _pressPreset: pressPreset,
-           _diagramGeom: diagramGeom, measure: checkMeasure, openReport: openRep, reportData: reportData, findFits: findFits, explain: explain, GLOSS: GLOSS, repPrint: false, dimPrint: false, _dimGeom: dimGeom, _dimDrawing: dimDrawing, _dimShareFirst: dimShareFirst, version: '6.6', refreshSummary: function () { if (root) render(); }, limitNear: limitNear, measRes: measRes, gen2768: gen2768, limitsOf: limitsOf, lotAdd: lotAdd, lotStats: lotStats, reportDate: function () { return rep.data || todayStr(); } };
+           _diagramGeom: diagramGeom, measure: checkMeasure, openReport: openRep, reportData: reportData, findFits: findFits, explain: explain, GLOSS: GLOSS, repPrint: false, dimPrint: false, _dimGeom: dimGeom, _dimDrawing: dimDrawing, _dimShareFirst: dimShareFirst, version: '6.7', refreshSummary: function () { if (root) render(); }, limitNear: limitNear, measRes: measRes, gen2768: gen2768, limitsOf: limitsOf, lotAdd: lotAdd, lotStats: lotStats, reportDate: function () { return rep.data || todayStr(); } };
   return API;
 })();
 /* ══════════ TOL-ISO:JS END ══════════ */
